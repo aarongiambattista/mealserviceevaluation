@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960" fill="none">
+  <!-- Background Canvas -->
+  <rect width="1600" height="960" fill="#F8F7F4"/>
+
+  <!-- Top Fluid Header -->
+  <rect width="1600" height="68" fill="#FFFFFF"/>
+  <line x1="0" y1="68" x2="1600" y2="68" stroke="#E4E4E7" stroke-width="1"/>
+  <rect x="32" y="16" width="36" height="36" rx="10" fill="#047857"/>
+  <text x="50" y="39" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">⚖</text>
+  <text x="80" y="34" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="800" fill="#18181B">Meal Kit Value</text>
+  <rect x="218" y="19" width="198" height="20" rx="10" fill="#ECFDF5"/>
+  <text x="317" y="33" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#065F46" text-anchor="middle">Meal Delivery vs. Grocery Evaluator</text>
+  <text x="80" y="52" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#71717A">Compare HelloFresh, Blue Apron, Home Chef &amp; Dinnerly against real store prices</text>
+
+  <!-- Header Right Buttons: About | Infrastructure | API Keys -->
+  <rect x="1248" y="18" width="84" height="34" rx="10" fill="#FFFFFF" stroke="#E4E4E7"/>
+  <text x="1290" y="39" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#3F3F46" text-anchor="middle">📖 About</text>
+  <rect x="1342" y="18" width="122" height="34" rx="10" fill="#FAFAFA" stroke="#E4E4E7"/>
+  <text x="1403" y="39" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#3F3F46" text-anchor="middle">🖧 Infrastructure</text>
+  <rect x="1474" y="18" width="94" height="34" rx="10" fill="#FFFFFF" stroke="#E4E4E7"/>
+  <text x="1521" y="39" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#3F3F46" text-anchor="middle">🔑 API Keys</text>
+
+  <!-- Sample Presets Bar (Full Fluid Width) -->
+  <rect x="32" y="88" width="1536" height="48" rx="14" fill="#FFFFFF" stroke="#E4E4E7"/>
+  <text x="52" y="116" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#71717A">🍴 Try a real meal plan example:</text>
+  <rect x="256" y="99" width="192" height="26" rx="8" fill="#FAFAFA" stroke="#E4E4E7"/>
+  <text x="268" y="116" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="500" fill="#27272A">Dinnerly • Salmon</text>
+  <rect x="378" y="103" width="62" height="18" rx="4" fill="#D1FAE5"/>
+  <text x="409" y="115" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#065F46" text-anchor="middle">Good Value</text>
+
+  <rect x="458" y="99" width="222" height="26" rx="8" fill="#FAFAFA" stroke="#E4E4E7"/>
+  <text x="470" y="116" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="500" fill="#27272A">HelloFresh • Parm Chicken</text>
+  <rect x="622" y="103" width="50" height="18" rx="4" fill="#FEF3C7"/>
+  <text x="647" y="115" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#78350F" text-anchor="middle">OK Value</text>
+
+  <rect x="690" y="99" width="224" height="26" rx="8" fill="#FAFAFA" stroke="#E4E4E7"/>
+  <text x="702" y="116" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="500" fill="#27272A">Blue Apron • Veggie Pasta</text>
+  <rect x="854" y="103" width="52" height="18" rx="4" fill="#FFE4E6"/>
+  <text x="880" y="115" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#9F1239" text-anchor="middle">Bad Value</text>
+
+  <!-- LEFT COLUMN: INPUT PANEL (4/12 FLUID WIDTH) -->
+  <rect x="32" y="156" width="490" height="768" rx="16" fill="#FFFFFF" stroke="#E4E4E7"/>
+  <text x="56" y="190" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#18181B">1. Input Your Meal(s)</text>
+  <text x="56" y="210" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#71717A">Upload/paste up to 10 screenshots (Ctrl+V) or copy/paste text.</text>
+
+  <!-- Mode Switcher -->
+  <rect x="56" y="226" width="442" height="38" rx="10" fill="#F4F4F5"/>
+  <text x="166" y="249" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#52525B" text-anchor="middle">Copy / Paste Text</text>
+  <rect x="278" y="230" width="216" height="30" rx="8" fill="#FFFFFF"/>
+  <text x="386" y="249" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#18181B" text-anchor="middle">📷 Screenshots (4/10)</text>
+
+  <!-- 4 Screenshot Thumbnails Grid -->
+  <text x="56" y="286" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#3F3F46">4 of 10 screenshots ready (~4 meal cards detected)</text>
+  <rect x="56" y="298" width="215" height="106" rx="12" fill="#FAFAFA" stroke="#E4E4E7"/>
+  <rect x="64" y="306" width="199" height="68" rx="8" fill="#FED7AA"/>
+  <text x="163" y="345" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#7C2D12" text-anchor="middle">#1 • Squash Stew (1 card)</text>
+  <text x="68" y="392" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#71717A">meal-1.png</text>
+
+  <rect x="283" y="298" width="215" height="106" rx="12" fill="#FAFAFA" stroke="#E4E4E7"/>
+  <rect x="291" y="306" width="199" height="68" rx="8" fill="#A7F3D0"/>
+  <text x="390" y="345" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#064E3B" text-anchor="middle">#2 • Turkey Bowl (1 card)</text>
+  <text x="295" y="392" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#71717A">meal-2.png</text>
+
+  <rect x="56" y="414" width="215" height="106" rx="12" fill="#FAFAFA" stroke="#E4E4E7"/>
+  <rect x="64" y="422" width="199" height="68" rx="8" fill="#D9F99D"/>
+  <text x="163" y="461" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#365314" text-anchor="middle">#3 • Pesto Shrimp (1 card)</text>
+  <text x="68" y="508" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#71717A">meal-3.png</text>
+
+  <rect x="283" y="414" width="215" height="106" rx="12" fill="#FAFAFA" stroke="#E4E4E7"/>
+  <rect x="291" y="422" width="199" height="68" rx="8" fill="#FDE68A"/>
+  <text x="390" y="461" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#78350F" text-anchor="middle">#4 • Pork Sausage (1 card)</text>
+  <text x="295" y="508" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#71717A">meal-4.png</text>
+
+  <!-- Plan Cost Inputs -->
+  <line x1="56" y1="540" x2="498" y2="540" stroke="#F4F4F5"/>
+  <text x="56" y="568" font-family="Inter, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#18181B">2. Your Meal Plan Cost &amp; Servings</text>
+
+  <text x="56" y="594" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#3F3F46">Meal Delivery Service</text>
+  <rect x="56" y="602" width="214" height="38" rx="10" fill="#FFFFFF" stroke="#D4D4D8"/>
+  <text x="70" y="626" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#18181B">HelloFresh</text>
+
+  <text x="284" y="594" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#3F3F46">Weekly Plan Cost ($)</text>
+  <rect x="284" y="602" width="214" height="38" rx="10" fill="#FFFFFF" stroke="#D4D4D8"/>
+  <text x="298" y="626" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#18181B">$ 105.52</text>
+
+  <rect x="56" y="656" width="442" height="36" rx="10" fill="#F4F4F5"/>
+  <text x="70" y="678" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#52525B">4 meals/wk • 2 servings:</text>
+  <text x="484" y="678" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#18181B" text-anchor="end">$26.38 / meal ($13.19 / serving)</text>
+
+  <text x="56" y="720" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#3F3F46">Grocery Store Benchmark</text>
+  <rect x="56" y="728" width="296" height="38" rx="10" fill="#FFFFFF" stroke="#D4D4D8"/>
+  <text x="70" y="752" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="500" fill="#18181B">US Grocery Avg + Live Receipts</text>
+
+  <text x="366" y="720" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#3F3F46">ZIP Code</text>
+  <rect x="366" y="728" width="132" height="38" rx="10" fill="#FFFFFF" stroke="#D4D4D8"/>
+  <text x="380" y="752" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="500" fill="#18181B">70125</text>
+
+  <rect x="56" y="852" width="442" height="46" rx="12" fill="#047857"/>
+  <text x="277" y="880" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">✨ Evaluate Meal Value</text>
+
+  <!-- RIGHT COLUMN: HERO VERDICT CARD WITH DOCKED TOP TABS (8/12 FLUID WIDTH) -->
+  <rect x="546" y="156" width="1022" height="462" rx="16" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="2"/>
+
+  <!-- DOCKED TAB HEADER INSIDE TOP OF VERDICT CARD -->
+  <path d="M548 172 C548 164 554 158 562 158 L1552 158 C1560 158 1566 164 1566 172 L1566 238 L548 238 Z" fill="#F4F4F5"/>
+  <line x1="548" y1="238" x2="1566" y2="238" stroke="#E4E4E7"/>
+  <text x="568" y="182" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#3F3F46">4 MEALS EVALUATED</text>
+  <text x="1548" y="182" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#52525B" text-anchor="end">All 4 Meals: $41.79 grocery vs. $105.52 service (2.52x avg)</text>
+
+  <!-- Tab 1 (Active Docked Tab) -->
+  <path d="M564 202 C564 196 568 192 574 192 L804 192 C810 192 814 196 814 202 L814 239 L564 239 Z" fill="#FFFFFF" stroke="#D4D4D8"/>
+  <line x1="565" y1="239" x2="813" y2="239" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="580" cy="215" r="5" fill="#10B981"/>
+  <text x="592" y="219" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#18181B">1. Pesto Shrimp Linguine...</text>
+  <rect x="764" y="205" width="40" height="20" rx="5" fill="#D1FAE5"/>
+  <text x="784" y="219" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#065F46" text-anchor="middle">1.69x</text>
+
+  <!-- Tab 2 -->
+  <rect x="822" y="194" width="236" height="43" rx="8" fill="#E4E4E7" fill-opacity="0.65"/>
+  <circle cx="838" cy="215" r="5" fill="#F59E0B"/>
+  <text x="850" y="219" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#52525B">2. Greek Turkey Grain Bo...</text>
+  <rect x="1008" y="205" width="40" height="20" rx="5" fill="#FEF3C7"/>
+  <text x="1028" y="219" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#78350F" text-anchor="middle">2.40x</text>
+
+  <!-- Tab 3 -->
+  <rect x="1066" y="194" width="236" height="43" rx="8" fill="#E4E4E7" fill-opacity="0.65"/>
+  <circle cx="1082" cy="215" r="5" fill="#F59E0B"/>
+  <text x="1094" y="219" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#52525B">3. Braised Pork Sausage...</text>
+  <rect x="1252" y="205" width="40" height="20" rx="5" fill="#FEF3C7"/>
+  <text x="1272" y="219" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#78350F" text-anchor="middle">2.69x</text>
+
+  <!-- Tab 4 -->
+  <rect x="1310" y="194" width="240" height="43" rx="8" fill="#E4E4E7" fill-opacity="0.65"/>
+  <circle cx="1326" cy="215" r="5" fill="#F43F5E"/>
+  <text x="1338" y="219" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#52525B">4. Iranian-Inspired Stew...</text>
+  <rect x="1500" y="205" width="40" height="20" rx="5" fill="#FFE4E6"/>
+  <text x="1520" y="219" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#9F1239" text-anchor="middle">3.79x</text>
+
+  <!-- Verdict Card Body -->
+  <rect x="572" y="258" width="110" height="28" rx="14" fill="#059669"/>
+  <text x="627" y="276" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">GOOD VALUE</text>
+
+  <rect x="692" y="260" width="148" height="24" rx="12" fill="#FAFAFA" stroke="#E4E4E7"/>
+  <text x="766" y="276" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#3F3F46" text-anchor="middle">HelloFresh • 2 Servings</text>
+
+  <rect x="848" y="260" width="122" height="24" rx="12" fill="#FAFAFA" stroke="#E4E4E7"/>
+  <text x="909" y="276" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#52525B" text-anchor="middle">1.69x Grocery Cost</text>
+
+  <!-- Basis Switcher -->
+  <rect x="1310" y="256" width="234" height="34" rx="10" fill="#FAFAFA" stroke="#E4E4E7"/>
+  <rect x="1314" y="260" width="108" height="26" rx="7" fill="#18181B"/>
+  <text x="1368" y="277" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">Portioned Value</text>
+  <text x="1482" y="277" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#52525B" text-anchor="middle">Full-Pack Checkout</text>
+
+  <text x="572" y="318" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="800" fill="#18181B">Pesto Shrimp Linguine with Lemony Panko Topping</text>
+  <text x="572" y="338" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="500" fill="#52525B">with Basil Pesto, Parmesan &amp; Fresh Lemon</text>
+
+  <!-- Explanation Box -->
+  <rect x="572" y="354" width="972" height="68" rx="12" fill="#F0FDF4" stroke="#BBF7D0"/>
+  <text x="592" y="378" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#065F46">✓ Low convenience markup (1.69x ingredient cost) — strong meal kit value.</text>
+  <text x="592" y="400" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#3F3F46">Comparable portioned shrimp, basil pesto, and parmesan cost ~$15.65 at the store vs. $26.38 on your plan (full-pack cart is $21.04).</text>
+
+  <!-- Gauge Bar -->
+  <text x="572" y="444" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#52525B">0.8x (Beats Store)</text>
+  <text x="880" y="444" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#52525B">1.75x Threshold</text>
+  <text x="1195" y="444" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#52525B">2.75x Threshold</text>
+  <text x="1544" y="444" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#52525B" text-anchor="end">3.8x+ (Heavy Markup)</text>
+
+  <rect x="572" y="452" width="310" height="14" rx="7" fill="#10B981"/>
+  <rect x="882" y="452" width="320" height="14" fill="#FBBF24"/>
+  <rect x="1202" y="452" width="342" height="14" rx="7" fill="#F43F5E"/>
+  <rect x="854" y="448" width="10" height="22" rx="3" fill="#18181B" stroke="#FFFFFF" stroke-width="2"/>
+
+  <!-- 4 Metric Tiles -->
+  <rect x="572" y="488" width="231" height="106" rx="12" fill="#FFFFFF" stroke="#E4E4E7"/>
+  <text x="588" y="512" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#71717A">$ HelloFresh Meal</text>
+  <text x="588" y="544" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="800" fill="#18181B">$26.38</text>
+  <text x="588" y="566" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#71717A">$13.19 / serving</text>
+
+  <rect x="819" y="488" width="231" height="106" rx="12" fill="#FFFFFF" stroke="#E4E4E7"/>
+  <text x="835" y="512" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#71717A">🧺 Grocery Portion Cost</text>
+  <text x="835" y="544" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="800" fill="#047857">$15.65</text>
+  <text x="835" y="566" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#71717A">$7.83 / serving</text>
+
+  <rect x="1066" y="488" width="231" height="106" rx="12" fill="#FFFFFF" stroke="#E4E4E7"/>
+  <text x="1082" y="512" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#71717A">⚖ Service / Grocery Ratio</text>
+  <text x="1082" y="544" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="800" fill="#18181B">1.69x</text>
+  <text x="1082" y="566" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#71717A">59% ingredient share</text>
+
+  <rect x="1313" y="488" width="231" height="106" rx="12" fill="#FFFFFF" stroke="#E4E4E7"/>
+  <text x="1329" y="512" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#71717A">↘ Kit Markup / Meal</text>
+  <text x="1329" y="544" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="800" fill="#18181B">+$10.73</text>
+  <text x="1329" y="566" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#71717A">vs. DIY store portion</text>
+
+  <!-- INGREDIENT BREAKDOWN TABLE CARD -->
+  <rect x="546" y="638" width="1022" height="286" rx="16" fill="#FFFFFF" stroke="#E4E4E7"/>
+  <text x="572" y="670" font-family="Inter, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#18181B">Comparable Grocery Store Ingredient Breakdown</text>
+  <text x="572" y="688" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#71717A">Matched meal ingredients against online supermarket pack sizes &amp; unit prices.</text>
+  <rect x="1340" y="654" width="88" height="30" rx="8" fill="#FFFFFF" stroke="#E4E4E7"/>
+  <text x="1384" y="673" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#3F3F46" text-anchor="middle">+ Add Item</text>
+  <rect x="1436" y="654" width="108" height="30" rx="8" fill="#FFFFFF" stroke="#E4E4E7"/>
+  <text x="1490" y="673" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#3F3F46" text-anchor="middle">Edit Quantities</text>
+
+  <rect x="547" y="704" width="1020" height="32" fill="#FAFAFA"/>
+  <text x="572" y="724" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#71717A">MEAL INGREDIENT</text>
+  <text x="860" y="724" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#71717A">COMPARABLE GROCERY ITEM</text>
+  <text x="1220" y="724" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#71717A">PACK USED</text>
+  <text x="1440" y="724" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#71717A" text-anchor="end">PORTION</text>
+  <text x="1540" y="724" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#71717A" text-anchor="end">FULL PACK</text>
+
+  <!-- Row 1 -->
+  <text x="572" y="760" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#18181B">Peeled &amp; Deveined Shrimp (10 oz)</text>
+  <text x="860" y="760" font-family="Inter, Segoe UI, sans-serif" font-size="13" fill="#27272A">Kroger Live • 12 oz bag ($8.49)</text>
+  <rect x="1220" y="752" width="110" height="8" rx="4" fill="#E4E4E7"/>
+  <rect x="1220" y="752" width="91" height="8" rx="4" fill="#10B981"/>
+  <text x="1440" y="760" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#047857" text-anchor="end">$7.08</text>
+  <text x="1540" y="760" font-family="Inter, Segoe UI, sans-serif" font-size="13" fill="#52525B" text-anchor="end">$8.49</text>
+
+  <!-- Row 2 -->
+  <line x1="547" y1="778" x2="1567" y2="778" stroke="#F4F4F5"/>
+  <text x="572" y="802" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#18181B">Genovese Basil Pesto (2.5 oz)</text>
+  <text x="860" y="802" font-family="Inter, Segoe UI, sans-serif" font-size="13" fill="#27272A">US Grocery Avg • 6.7 oz jar ($3.79)</text>
+  <rect x="1220" y="794" width="110" height="8" rx="4" fill="#E4E4E7"/>
+  <rect x="1220" y="794" width="41" height="8" rx="4" fill="#10B981"/>
+  <text x="1440" y="802" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#047857" text-anchor="end">$1.41</text>
+  <text x="1540" y="802" font-family="Inter, Segoe UI, sans-serif" font-size="13" fill="#52525B" text-anchor="end">$3.79</text>
+
+  <!-- Row 3 -->
+  <line x1="547" y1="820" x2="1567" y2="820" stroke="#F4F4F5"/>
+  <text x="572" y="844" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#18181B">Linguine Pasta (6 oz)</text>
+  <text x="860" y="844" font-family="Inter, Segoe UI, sans-serif" font-size="13" fill="#27272A">Open Prices Receipt • 16 oz box ($1.79)</text>
+  <rect x="1220" y="836" width="110" height="8" rx="4" fill="#E4E4E7"/>
+  <rect x="1220" y="836" width="42" height="8" rx="4" fill="#10B981"/>
+  <text x="1440" y="844" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#047857" text-anchor="end">$0.67</text>
+  <text x="1540" y="844" font-family="Inter, Segoe UI, sans-serif" font-size="13" fill="#52525B" text-anchor="end">$1.79</text>
+
+  <!-- Table Footer -->
+  <rect x="547" y="872" width="1020" height="50" rx="12" fill="#FAFAFA"/>
+  <line x1="547" y1="872" x2="1567" y2="872" stroke="#E4E4E7" stroke-width="2"/>
+  <text x="572" y="902" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#52525B">Total Comparable Grocery Cost (2 Servings)</text>
+  <text x="1440" y="902" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#047857" text-anchor="end">$15.65</text>
+  <text x="1540" y="902" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#3F3F46" text-anchor="end">$21.04</text>
+</svg>

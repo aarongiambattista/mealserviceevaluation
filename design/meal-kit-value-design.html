@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meal Kit Value — Interactive UI Design File</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-900 text-zinc-100 antialiased p-4 sm:p-6 min-h-screen">
+  <!-- DESIGN FILE TOOLBAR -->
+  <div class="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-700 bg-zinc-800 px-4 py-3">
+    <div>
+      <div class="flex items-center gap-2">
+        <span class="rounded-md bg-emerald-600 px-2 py-0.5 text-xs font-bold text-white">UI DESIGN SPEC</span>
+        <h1 class="text-sm font-bold text-white">Meal Kit Value — Responsive Layout &amp; Docked Tabs</h1>
+      </div>
+      <p class="mt-0.5 text-xs text-zinc-400">
+        Click the viewport presets, docked meal tabs, or header buttons below to inspect the live design states.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <div class="inline-flex rounded-lg border border-zinc-700 bg-zinc-900 p-0.5 text-xs">
+        <button onclick="setViewport('full')" id="vp-full" class="rounded-md bg-emerald-600 px-2.5 py-1 font-semibold text-white">Desktop Fluid (100%)</button>
+        <button onclick="setViewport('tablet')" id="vp-tablet" class="rounded-md px-2.5 py-1 font-medium text-zinc-400">Tablet (768px)</button>
+        <button onclick="setViewport('mobile')" id="vp-mobile" class="rounded-md px-2.5 py-1 font-medium text-zinc-400">Mobile (390px)</button>
+      </div>
+      <button onclick="toggleTokens()" class="rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-zinc-600">
+        Design Tokens
+      </button>
+    </div>
+  </div>
+
+  <!-- DESIGN TOKENS DRAWER -->
+  <div id="tokens-panel" class="hidden mb-5 rounded-xl border border-zinc-700 bg-zinc-800 p-4">
+    <div class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3">Color &amp; Grid System</div>
+    <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+      <div class="rounded-lg border border-zinc-700 bg-zinc-900 p-2.5">
+        <div class="h-6 w-full rounded bg-[#f8f7f4] border border-zinc-300 mb-1.5"></div>
+        <div class="font-semibold">Warm Stone Canvas</div>
+        <div class="font-mono text-zinc-400">#F8F7F4</div>
+      </div>
+      <div class="rounded-lg border border-zinc-700 bg-zinc-900 p-2.5">
+        <div class="h-6 w-full rounded bg-[#059669] mb-1.5"></div>
+        <div class="font-semibold">Good Value (&le;1.75x)</div>
+        <div class="font-mono text-zinc-400">#059669 / Emerald</div>
+      </div>
+      <div class="rounded-lg border border-zinc-700 bg-zinc-900 p-2.5">
+        <div class="h-6 w-full rounded bg-[#f59e0b] mb-1.5"></div>
+        <div class="font-semibold">OK Value (1.75–2.75x)</div>
+        <div class="font-mono text-zinc-400">#F59E0B / Amber</div>
+      </div>
+      <div class="rounded-lg border border-zinc-700 bg-zinc-900 p-2.5">
+        <div class="h-6 w-full rounded bg-[#e11d48] mb-1.5"></div>
+        <div class="font-semibold">Bad Value (&gt;2.75x)</div>
+        <div class="font-mono text-zinc-400">#E11D48 / Rose</div>
+      </div>
+      <div class="rounded-lg border border-zinc-700 bg-zinc-900 p-2.5">
+        <div class="font-semibold mb-1">Fluid Grid Spec</div>
+        <div class="text-zinc-400">12-col full-bleed: 4 cols Input / 8 cols Verdict + Docked Tabs</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIMULATED BROWSER ARTBOARD -->
+  <div id="artboard" class="mx-auto transition-all duration-300 w-full rounded-2xl border border-zinc-700 overflow-hidden shadow-2xl" style="background-color:#f8f7f4; color:#18181b;">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 bg-white px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-2.5">
+        <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-700 text-white font-bold text-xs">&#9878;</div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-base font-extrabold tracking-tight text-zinc-900">Meal Kit Value</span>
+            <span class="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-800">Meal Delivery vs. Grocery Evaluator</span>
+          </div>
+          <div class="text-xs text-zinc-500">Compare HelloFresh, Blue Apron, Home Chef &amp; Dinnerly against real store prices</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs font-semibold">
+        <button onclick="toggleAbout()" class="rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-zinc-700 hover:bg-zinc-50">About</button>
+        <span class="rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-zinc-700">Infrastructure</span>
+        <span class="rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-zinc-700">API Keys</span>
+      </div>
+    </div>
+
+    <div id="about-banner" class="hidden mx-4 mt-4 rounded-xl border border-indigo-200 bg-white p-4 shadow-sm">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-bold text-indigo-700 uppercase">About Modal Preview — Criteria &amp; Data Sources</span>
+        <button onclick="toggleAbout()" class="text-xs font-semibold text-zinc-500 hover:text-zinc-800">Close &times;</button>
+      </div>
+      <p class="mt-1 text-xs text-zinc-600">
+        Explains 1–10 screenshot uploads, automatic multi-meal card splitting, Good (&le;1.75x) / OK (1.75x–2.75x) / Bad (&gt;2.75x) ratio thresholds, and Kroger Live + Open Food Facts + US Retail Index pricing sources.
+      </p>
+    </div>
+
+    <div class="p-4 sm:p-6">
+      <div class="mb-4 flex flex-wrap items-center gap-2 rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-xs">
+        <span class="font-semibold text-zinc-500">Try a real meal plan example:</span>
+        <span class="rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 font-medium text-zinc-800">Dinnerly • Salmon <b class="ml-1 rounded bg-emerald-100 px-1 text-emerald-800">Good Value</b></span>
+        <span class="rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 font-medium text-zinc-800">HelloFresh • Parm Chicken <b class="ml-1 rounded bg-amber-100 px-1 text-amber-900">OK Value</b></span>
+        <span class="rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 font-medium text-zinc-800">Blue Apron • Veggie Pasta <b class="ml-1 rounded bg-rose-100 px-1 text-rose-800">Bad Value</b></span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div id="left-col" class="lg:col-span-4 rounded-2xl border border-zinc-200 bg-white p-4 space-y-4">
+          <div>
+            <div class="text-sm font-bold text-zinc-900">1. Input Your Meal(s)</div>
+            <div class="text-xs text-zinc-500">Up to 10 screenshots (Ctrl+V) or copy/paste text.</div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-1 rounded-xl bg-zinc-100 p-1 text-xs font-semibold">
+            <div class="rounded-lg py-1.5 text-center text-zinc-500">Copy / Paste Text</div>
+            <div class="rounded-lg bg-white py-1.5 text-center text-zinc-900 shadow-sm">Screenshots (4/10)</div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="rounded-xl border border-zinc-200 bg-zinc-50 p-2">
+              <div class="h-14 rounded-lg bg-gradient-to-br from-orange-200 via-amber-100 to-zinc-100 flex items-center justify-center font-bold text-amber-900">#1 • Squash Stew</div>
+              <div class="mt-1 truncate text-zinc-500">card-1.png (1 card)</div>
+            </div>
+            <div class="rounded-xl border border-zinc-200 bg-zinc-50 p-2">
+              <div class="h-14 rounded-lg bg-gradient-to-br from-emerald-200 via-teal-100 to-zinc-100 flex items-center justify-center font-bold text-emerald-900">#2 • Turkey Bowl</div>
+              <div class="mt-1 truncate text-zinc-500">card-2.png (1 card)</div>
+            </div>
+            <div class="rounded-xl border border-zinc-200 bg-zinc-50 p-2">
+              <div class="h-14 rounded-lg bg-gradient-to-br from-lime-200 via-yellow-100 to-zinc-100 flex items-center justify-center font-bold text-lime-950">#3 • Pesto Shrimp</div>
+              <div class="mt-1 truncate text-zinc-500">card-3.png (1 card)</div>
+            </div>
+            <div class="rounded-xl border border-zinc-200 bg-zinc-50 p-2">
+              <div class="h-14 rounded-lg bg-gradient-to-br from-stone-300 via-amber-100 to-zinc-100 flex items-center justify-center font-bold text-stone-900">#4 • Pork Sausage</div>
+              <div class="mt-1 truncate text-zinc-500">card-4.png (1 card)</div>
+            </div>
+          </div>
+
+          <div class="border-t border-zinc-100 pt-3 space-y-2.5 text-xs">
+            <div class="font-bold text-sm text-zinc-900">2. Your Meal Plan Cost &amp; Servings</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="rounded-xl border border-zinc-300 px-3 py-2 font-medium">HelloFresh</div>
+              <div class="rounded-xl border border-zinc-300 px-3 py-2 font-bold">$ 105.52 / wk</div>
+            </div>
+            <div class="flex items-center justify-between rounded-xl bg-zinc-100 px-3 py-2">
+              <span class="text-zinc-600">4 meals/wk • 2 servings:</span>
+              <span class="font-bold text-zinc-900">$26.38 / meal ($13.19/srv)</span>
+            </div>
+            <div class="w-full rounded-xl bg-emerald-700 py-2.5 text-center font-bold text-white">
+              Evaluate Meal Value
+            </div>
+          </div>
+        </div>
+
+        <div id="right-col" class="lg:col-span-8 space-y-4">
+          <div id="verdict-card" class="overflow-hidden rounded-2xl border-2 border-emerald-300 bg-white shadow-sm">
+            <div class="border-b border-zinc-200 bg-zinc-100 px-3 pt-2.5 sm:px-5">
+              <div class="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-600">
+                <span class="font-bold uppercase tracking-wide text-zinc-700">4 Meals Evaluated</span>
+                <span>All 4 Meals: <b class="text-emerald-700">$41.79</b> grocery vs. <b class="text-zinc-900">$105.52</b> service (2.52x avg)</span>
+              </div>
+              <div id="tabs-row" class="-mb-[1px] flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <div id="verdict-body" class="p-4 sm:p-6 space-y-4"></div>
+          </div>
+
+          <div class="rounded-2xl border border-zinc-200 bg-white overflow-hidden">
+            <div class="flex items-center justify-between border-b border-zinc-100 px-5 py-3.5">
+              <div>
+                <div class="text-sm font-bold text-zinc-900">Comparable Grocery Store Ingredient Breakdown</div>
+                <div class="text-xs text-zinc-500">Matched ingredients against online supermarket pack sizes &amp; unit prices</div>
+              </div>
+              <span class="rounded-lg border border-zinc-200 px-2.5 py-1 text-xs font-medium text-zinc-700">Edit Quantities</span>
+            </div>
+            <div id="ing-table" class="divide-y divide-zinc-100 text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MEALS = [
+      {
+        title: "Pesto Shrimp Linguine with Lemony Panko Topping",
+        subtitle: "with Basil Pesto, Parmesan & Fresh Lemon",
+        label: "GOOD VALUE",
+        serviceCost: 26.38,
+        groceryCost: 15.65,
+        ratio: 1.69,
+        headline: "Low convenience markup (1.69x ingredient cost) — strong meal kit value.",
+        desc: "Premium shrimp, basil pesto, and aged parmesan bring comparable grocery portion value to $15.65 vs. $26.38 on your plan.",
+        border: "border-emerald-300",
+        badge: "bg-emerald-600 text-white",
+        dot: "bg-emerald-500",
+        pill: "bg-emerald-100 text-emerald-800",
+        items: [
+          ["Peeled & Deveined Shrimp (10 oz)", "Kroger Live • 12 oz bag ($8.49)", "83% of pack", "$7.08", "$8.49"],
+          ["Basil Pesto (2.5 oz)", "US Grocery Avg • 6.7 oz jar ($3.79)", "37% of pack", "$1.41", "$3.79"],
+          ["Linguine Pasta (6 oz)", "Open Prices Receipt • 16 oz box ($1.79)", "38% of pack", "$0.67", "$1.79"],
+          ["Shredded Parmesan (1.5 oz)", "Kroger • 5 oz tub ($3.99)", "30% of pack", "$1.20", "$3.99"],
+          ["Panko Breadcrumbs & Lemon", "US Grocery Avg", "35% of pack", "$1.05", "$2.98"]
+        ]
+      },
+      {
+        title: "Greek Turkey Grain Bowls with Tzatziki",
+        subtitle: "with Farro Grain Blend, Cucumber, Tomatoes & Feta",
+        label: "OK VALUE",
+        serviceCost: 26.38,
+        groceryCost: 10.97,
+        ratio: 2.40,
+        headline: "Moderate convenience premium (2.40x grocery cost) — fair if it saves a store trip.",
+        desc: "Raw portioned ingredients cost ~$10.97 at the supermarket compared to $26.38 on your 4-meal plan.",
+        border: "border-amber-300",
+        badge: "bg-amber-500 text-zinc-950",
+        dot: "bg-amber-500",
+        pill: "bg-amber-100 text-amber-900",
+        items: [
+          ["Lean Ground Turkey (10 oz)", "Kroger • 16 oz tray ($5.29)", "63% of pack", "$3.31", "$5.29"],
+          ["Farro / Ancient Grain Blend (5.5 oz)", "US Grocery Avg • 8.8 oz box ($2.89)", "63% of pack", "$1.81", "$2.89"],
+          ["Crumbled Feta Cheese (2 oz)", "Trader Joe's • 4 oz tub ($3.69)", "50% of pack", "$1.85", "$3.69"],
+          ["Tzatziki Yogurt Sauce (4 oz)", "Kroger • 8 oz tub ($2.49)", "50% of pack", "$1.25", "$2.49"],
+          ["Heirloom Tomatoes & Cucumber", "Open Prices Receipt", "60% of pack", "$2.75", "$4.18"]
+        ]
+      },
+      {
+        title: "Braised Pork Sausage & White Beans",
+        subtitle: "with Tuscan Kale, Pearl Pasta & Parmesan",
+        label: "OK VALUE",
+        serviceCost: 26.38,
+        groceryCost: 9.81,
+        ratio: 2.69,
+        headline: "Moderate convenience premium (2.69x grocery cost) — near upper OK threshold.",
+        desc: "Comparable portioned sausage, white beans, kale, and pearl pasta cost ~$9.81 at the store vs. $26.38.",
+        border: "border-amber-300",
+        badge: "bg-amber-500 text-zinc-950",
+        dot: "bg-amber-500",
+        pill: "bg-amber-100 text-amber-900",
+        items: [
+          ["Italian Pork Sausage (10 oz)", "Kroger • 16 oz roll ($4.79)", "63% of pack", "$2.99", "$4.79"],
+          ["Cannellini White Beans (1 can)", "Walmart • 15.5 oz can ($1.19)", "100% of pack", "$1.19", "$1.19"],
+          ["Tuscan Kale (4 oz)", "US Grocery Avg • 5 oz bag ($2.69)", "80% of pack", "$2.15", "$2.69"],
+          ["Pearl Pasta Couscous (5.5 oz)", "Kroger • 8.8 oz box ($2.89)", "63% of pack", "$1.81", "$2.89"],
+          ["Shredded Parmesan & Stock", "US Grocery Avg", "30% of pack", "$1.67", "$6.48"]
+        ]
+      },
+      {
+        title: "Iranian-Inspired Butternut Squash Stew",
+        subtitle: "with Chickpeas, Heirloom Tomatoes & Basmati Rice",
+        label: "BAD VALUE",
+        serviceCost: 26.38,
+        groceryCost: 6.96,
+        ratio: 3.79,
+        headline: "High markup (3.79x grocery cost) — overpaying $19.42 on inexpensive pantry staples.",
+        desc: "Chickpeas, squash, and basmati rice only cost ~$6.96 portioned at the grocery store while taking a $26.38 meal slot.",
+        border: "border-rose-300",
+        badge: "bg-rose-600 text-white",
+        dot: "bg-rose-500",
+        pill: "bg-rose-100 text-rose-800",
+        items: [
+          ["Cubed Butternut Squash (10 oz)", "Kroger • 10 oz pack ($2.19)", "100% of pack", "$2.19", "$2.19"],
+          ["Garbanzo Chickpeas (1 can)", "ALDI / Kroger • 15.5 oz can ($1.19)", "100% of pack", "$1.19", "$1.19"],
+          ["Heirloom Tomatoes (6 oz)", "US Grocery Avg • 10 oz pack ($2.89)", "60% of pack", "$1.73", "$2.89"],
+          ["Basmati Rice (6 oz)", "Walmart • 32 oz bag ($3.49)", "19% of pack", "$0.65", "$3.49"],
+          ["Yogurt Swirl, Spices & Garlic", "US Grocery Avg", "15% of pack", "$1.20", "$6.27"]
+        ]
+      }
+    ];
+
+    function renderMeal(idx) {
+      const m = MEALS[idx];
+      document.getElementById("verdict-card").className =
+        "overflow-hidden rounded-2xl border-2 bg-white shadow-sm " + m.border;
+
+      document.getElementById("tabs-row").innerHTML = MEALS.map((item, i) => {
+        const active = i === idx;
+        return `<button onclick="renderMeal(${i})" class="flex min-w-0 flex-1 basis-[175px] items-center justify-between gap-2 rounded-t-xl border px-3 py-2 text-left text-xs transition ${
+          active
+            ? "border-zinc-300 border-b-white bg-white font-bold text-zinc-950"
+            : "border-transparent bg-zinc-200/70 font-medium text-zinc-600 hover:bg-zinc-200"
+        }">
+          <span class="flex min-w-0 items-center gap-1.5">
+            <span class="h-2.5 w-2.5 shrink-0 rounded-full ${item.dot}"></span>
+            <span class="truncate">${i + 1}. ${item.title}</span>
+          </span>
+          <span class="shrink-0 rounded px-1.5 py-0.5 text-xs font-bold ${item.pill}">${item.ratio.toFixed(2)}x</span>
+        </button>`;
+      }).join("");
+
+      const gaugePct = Math.min(97, Math.max(4, ((m.ratio - 0.8) / 3.0) * 100));
+      const markup = (m.serviceCost - m.groceryCost).toFixed(2);
+
+      document.getElementById("verdict-body").innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded-full px-3 py-1 text-xs font-bold ${m.badge}">${m.label}</span>
+              <span class="rounded-full border border-zinc-200 px-2.5 py-0.5 text-xs font-semibold text-zinc-700">HelloFresh • 2 Servings</span>
+              <span class="rounded-full border border-zinc-200 px-2.5 py-0.5 text-xs text-zinc-600">${m.ratio.toFixed(2)}x Grocery Cost</span>
+            </div>
+            <h2 class="mt-2 text-xl font-bold text-zinc-900">${m.title}</h2>
+            <p class="text-xs font-medium text-zinc-500">${m.subtitle}</p>
+          </div>
+          <div class="inline-flex rounded-xl border border-zinc-200 bg-zinc-50 p-1 text-xs font-semibold">
+            <span class="rounded-lg bg-zinc-900 px-2.5 py-1 text-white">Portioned Value</span>
+            <span class="px-2.5 py-1 text-zinc-600">Full-Pack Checkout</span>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-zinc-200 bg-zinc-50/80 p-3.5 text-xs">
+          <div class="font-bold text-zinc-900">${m.headline}</div>
+          <div class="mt-1 text-zinc-600 leading-relaxed">${m.desc}</div>
+        </div>
+
+        <div>
+          <div class="mb-1 flex justify-between text-xs font-medium text-zinc-500">
+            <span>0.8x (Beats Store)</span><span>1.75x</span><span>2.75x</span><span>3.8x+</span>
+          </div>
+          <div class="relative h-3 w-full overflow-hidden rounded-full bg-zinc-200">
+            <div class="absolute inset-y-0 left-0 w-[32%] bg-emerald-500"></div>
+            <div class="absolute inset-y-0 left-[32%] w-[33%] bg-amber-400"></div>
+            <div class="absolute inset-y-0 left-[65%] right-0 bg-rose-500"></div>
+            <div class="absolute top-1/2 h-4 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-sm border-2 border-white bg-zinc-950" style="left:${gaugePct}%"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+          <div class="rounded-xl border border-zinc-200 p-3">
+            <div class="text-zinc-500">HelloFresh Meal</div>
+            <div class="mt-0.5 text-lg font-bold text-zinc-900">$${m.serviceCost.toFixed(2)}</div>
+            <div class="text-zinc-400">$13.19 / serving</div>
+          </div>
+          <div class="rounded-xl border border-zinc-200 p-3">
+            <div class="text-zinc-500">Grocery Portion Cost</div>
+            <div class="mt-0.5 text-lg font-bold text-emerald-700">$${m.groceryCost.toFixed(2)}</div>
+            <div class="text-zinc-400">$${(m.groceryCost / 2).toFixed(2)} / serving</div>
+          </div>
+          <div class="rounded-xl border border-zinc-200 p-3">
+            <div class="text-zinc-500">Service / Grocery Ratio</div>
+            <div class="mt-0.5 text-lg font-bold text-zinc-900">${m.ratio.toFixed(2)}x</div>
+            <div class="text-zinc-400">${Math.round((m.groceryCost / m.serviceCost) * 100)}% food share</div>
+          </div>
+          <div class="rounded-xl border border-zinc-200 p-3">
+            <div class="text-zinc-500">Kit Markup / Meal</div>
+            <div class="mt-0.5 text-lg font-bold text-zinc-900">+$${markup}</div>
+            <div class="text-zinc-400">vs. DIY store cost</div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("ing-table").innerHTML = m.items.map(row => `
+        <div class="grid grid-cols-12 items-center px-5 py-2.5 gap-2">
+          <div class="col-span-4 font-semibold text-zinc-900">${row[0]}</div>
+          <div class="col-span-4 text-zinc-600">${row[1]}</div>
+          <div class="col-span-2 text-zinc-500">${row[2]}</div>
+          <div class="col-span-1 text-right font-bold text-emerald-700">${row[3]}</div>
+          <div class="col-span-1 text-right text-zinc-500">${row[4]}</div>
+        </div>
+      `).join("");
+    }
+
+    function setViewport(mode) {
+      const artboard = document.getElementById("artboard");
+      const leftCol = document.getElementById("left-col");
+      const rightCol = document.getElementById("right-col");
+      ["full", "tablet", "mobile"].forEach(k => {
+        const b = document.getElementById("vp-" + k);
+        b.className = k === mode
+          ? "rounded-md bg-emerald-600 px-2.5 py-1 font-semibold text-white"
+          : "rounded-md px-2.5 py-1 font-medium text-zinc-400";
+      });
+      if (mode === "full") {
+        artboard.style.maxWidth = "100%";
+        leftCol.className = "lg:col-span-4 rounded-2xl border border-zinc-200 bg-white p-4 space-y-4";
+        rightCol.className = "lg:col-span-8 space-y-4";
+      } else if (mode === "tablet") {
+        artboard.style.maxWidth = "768px";
+        leftCol.className = "col-span-12 rounded-2xl border border-zinc-200 bg-white p-4 space-y-4";
+        rightCol.className = "col-span-12 space-y-4";
+      } else {
+        artboard.style.maxWidth = "390px";
+        leftCol.className = "col-span-12 rounded-2xl border border-zinc-200 bg-white p-4 space-y-4";
+        rightCol.className = "col-span-12 space-y-4";
+      }
+    }
+
+    function toggleTokens() {
+      document.getElementById("tokens-panel").classList.toggle("hidden");
+    }
+
+    function toggleAbout() {
+      document.getElementById("about-banner").classList.toggle("hidden");
+    }
+
+    renderMeal(0);
+  </script>
+</body>
+</html>

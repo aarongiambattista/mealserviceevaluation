@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+:root {
+  --radius: 0.625rem;
+  --background: #ffffff;
+  --foreground: #09090b;
+  --primary: #172A43;
+  --primary-foreground: #ffffff;
+  --muted: #f4f4f5;
+  --muted-foreground: #52525b;
+  --surface: #fafafa;
+  --border: #e4e4e4;
+  --ring: #172A43;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+
+  /* Value verdict colors (semantic, data only) */
+  --good-fg: #047857;
+  --good-bg: #ecfdf5;
+  --good-border: #a7f3d0;
+  --good-solid: #047857;
+  --good-dot: #10b981;
+
+  --ok-fg: #92400e;
+  --ok-bg: #fffbeb;
+  --ok-border: #fde68a;
+  --ok-solid: #b45309;
+  --ok-dot: #f59e0b;
+
+  --bad-fg: #be123c;
+  --bad-bg: #fff1f2;
+  --bad-border: #fecdd3;
+  --bad-solid: #be123c;
+  --bad-dot: #f43f5e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
