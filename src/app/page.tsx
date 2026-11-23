@@ -537,7 +537,7 @@ export default function HomePage() {
         hasConfiguredKeys={hasConfiguredKeys}
       />
 
-      <main className="mx-auto max-w-[1360px] px-4 pt-8 sm:px-8">
+      <main className="w-full px-4 pt-6 sm:px-6 sm:pt-8 lg:px-8 2xl:px-10">
         {/* Intro */}
         <div className="mb-6">
           <h1 className="text-[30px] leading-tight font-bold tracking-tight text-[var(--foreground)]">

@@ -17,8 +17,8 @@ export function Header({
   hasConfiguredKeys: boolean;
 }) {
   return (
-    <header className="border-b border-[var(--border)] bg-[var(--background)]">
-      <div className="mx-auto flex min-h-16 max-w-[1360px] flex-wrap items-center justify-between gap-4 px-4 py-2 sm:px-8">
+    <header className="w-full border-b border-[var(--border)] bg-[var(--background)]">
+      <div className="flex min-h-16 w-full flex-wrap items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8 2xl:px-10">
         <div className="flex items-center gap-3">
           <div
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[var(--primary)] text-[var(--primary-foreground)]"

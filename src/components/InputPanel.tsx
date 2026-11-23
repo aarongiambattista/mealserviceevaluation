@@ -93,7 +93,7 @@ export function InputPanel({
   const perServing = servings > 0 ? perMeal / servings : 0;
 
   return (
-    <div className="w-full min-[900px]:max-w-[440px] min-[900px]:flex-[1_1_340px]">
+    <div className="w-full min-[900px]:w-[380px] min-[900px]:shrink-0 lg:w-[420px] xl:w-[460px] 2xl:w-[500px]">
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -134,7 +134,7 @@ export function InputPanel({
               type="button"
               aria-pressed={inputMode === "screenshots"}
               onClick={() => onChangeInputMode("screenshots")}
-              className={`min-h-11 rounded-[8px] px-3 text-[14px] font-medium transition-colors focus-visible:ring-3 focus-visible:ring-[var(--ring)]/40 focus-visible:outline-none ${
+              className={`min-h-11 rounded-[8px] px-2.5 text-[14px] font-medium whitespace-nowrap transition-colors focus-visible:ring-3 focus-visible:ring-[var(--ring)]/40 focus-visible:outline-none ${
                 inputMode === "screenshots"
                   ? "bg-[var(--background)] text-[var(--foreground)]"
                   : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
