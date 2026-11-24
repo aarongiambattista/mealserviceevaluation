@@ -853,14 +853,14 @@ function normalizeAiMealsOutput(
   });
 }
 
-// 1. Google Gemini Multimodal Vision & Structured Extraction (auto-discovers active Flash model: gemini-3.8-flash, etc.)
+// 1. Google Gemini Multimodal Vision & Structured Extraction (prioritizes GA Free-Tier Flash models, skips 0-quota preview/omni models)
 async function discoverGeminiFlashModels(apiKey: string): Promise<string[]> {
-  const defaults = [
+  const preferredGaModels = [
+    "gemini-2.5-flash",
+    "gemini-2.0-flash",
     "gemini-3.8-flash",
     "gemini-3.5-flash-lite",
     "gemini-flash-latest",
-    "gemini-2.5-flash",
-    "gemini-2.0-flash",
   ];
   try {
     const res = await fetch(
@@ -869,33 +869,41 @@ async function discoverGeminiFlashModels(apiKey: string): Promise<string[]> {
       )}`,
       { signal: AbortSignal.timeout(4000) }
     );
-    if (!res.ok) return defaults;
+    if (!res.ok) return preferredGaModels;
     const data = (await res.json()) as {
       models?: Array<{
         name?: string;
         supportedGenerationMethods?: string[];
       }>;
     };
-    const availableFlash = (data.models || [])
-      .filter(
-        (m) =>
-          m.name &&
-          m.name.includes("flash") &&
-          !m.name.includes("tts") &&
-          !m.name.includes("image") &&
-          !m.name.includes("audio") &&
+    const availableNames = new Set(
+      (data.models || [])
+        .filter((m) =>
           (m.supportedGenerationMethods || []).includes("generateContent")
-      )
-      .map((m) => m.name!.replace(/^models\//, ""))
-      .sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+        )
+        .map((m) => (m.name || "").replace(/^models\//, ""))
+    );
 
-    if (availableFlash.length > 0) {
-      return Array.from(new Set([...availableFlash, ...defaults]));
-    }
+    // Keep preferred GA models that actually exist on this endpoint first, then non-preview/non-omni flash models
+    const gaPresent = preferredGaModels.filter((id) => availableNames.has(id));
+    const otherStableFlash = Array.from(availableNames).filter(
+      (id) =>
+        id.includes("flash") &&
+        !id.includes("preview") &&
+        !id.includes("exp") &&
+        !id.includes("omni") &&
+        !id.includes("tts") &&
+        !id.includes("image") &&
+        !id.includes("audio") &&
+        !gaPresent.includes(id)
+    );
+
+    const combined = [...gaPresent, ...otherStableFlash];
+    if (combined.length > 0) return combined;
   } catch {
     // Fall back to static ordered list
   }
-  return defaults;
+  return preferredGaModels;
 }
 
 export async function analyzeMultipleMealsWithGemini(params: {
@@ -998,8 +1006,9 @@ export async function analyzeMultipleMealsWithGemini(params: {
         lastError = `Gemini (${modelId}) returned HTTP ${res.status}${
           errBody ? `: ${errBody.slice(0, 140)}` : ""
         }`;
-        // If 400 invalid API key or 403/429 quota, don't retry 4 models needlessly unless it's 404 model-not-found
-        if (res.status === 401 || res.status === 403 || res.status === 429) {
+        // Stop immediately only if the API key itself is invalid/unauthorized (400/401/403).
+        // On 404 (retired model) or 429 (per-model quota = 0 on preview/tier), continue trying the next Flash model!
+        if (res.status === 401 || res.status === 403 || (res.status === 400 && errBody.includes("API_KEY_INVALID"))) {
           break;
         }
         continue;

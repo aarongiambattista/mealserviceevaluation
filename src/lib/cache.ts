@@ -18,9 +18,9 @@ function getSqliteDb() {
   if (sqliteInitAttempted) return sqliteDb;
   sqliteInitAttempted = true;
   try {
-    // Dynamic require so Next.js bundler doesn't complain on edge targets
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { DatabaseSync } = require("node:sqlite");
+    // Dynamic runtime lookup so Cloudflare Workers / OpenNext esbuild bundler never fails resolving node:sqlite
+    const runtimeRequire = Function("mod", "return require(mod)") as NodeRequire;
+    const { DatabaseSync } = runtimeRequire("node:sqlite");
     const dataDir = path.join(process.cwd(), ".data");
     if (!fs.existsSync(dataDir)) {
       fs.mkdirSync(dataDir, { recursive: true });
