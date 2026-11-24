@@ -1,18 +1,10 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: "Meal Kit Value — Meal delivery vs. grocery evaluator",
+  title: "Meal Kit Value (v1) — Meal Delivery vs. Grocery Store Value Evaluator",
   description:
-    "Compare a meal-kit plan (HelloFresh, Blue Apron, Home Chef, Dinnerly) against what the same ingredients cost at a grocery store, one meal at a time.",
+    "Upload up to 10 meal screenshots or copy/paste recipes from HelloFresh, Blue Apron, Home Chef, Dinnerly & more to compare real grocery ingredient costs.",
 };
 
 export default function RootLayout({
@@ -21,8 +13,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body className="min-h-screen bg-[var(--background)] font-sans text-[var(--foreground)] selection:bg-[#172A43] selection:text-white">
+    <html lang="en">
+      <body className="min-h-screen bg-[#f8f7f4] text-zinc-900 selection:bg-emerald-200 selection:text-emerald-950">
         {children}
       </body>
     </html>
