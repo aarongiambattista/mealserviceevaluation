@@ -19,6 +19,8 @@ export interface Meal {
   id: string;
   title: string;
   subtitle: string;
+  analyzerUsed?: string;
+  pricingSources?: string[];
   rows: IngredientRow[];
 }
 
@@ -146,6 +148,8 @@ export function mapEvaluationToMeal(ev: ValueEvaluationResult, index: number): M
     id: `eval-${index}-${ev.meal.mealTitle}`,
     title: ev.meal.mealTitle,
     subtitle: ev.meal.subtitle || "",
+    analyzerUsed: ev.infrastructureUsed?.analyzer,
+    pricingSources: ev.infrastructureUsed?.pricingSources,
     rows: ev.pricedIngredients.map((ing, rIdx) => ({
       id: ing.id || `row-${index}-${rIdx}`,
       name: ing.name,

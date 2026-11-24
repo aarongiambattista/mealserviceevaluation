@@ -811,7 +811,8 @@ export function computePortionFraction(
   } else if (["clove", "cloves"].includes(u)) {
     recipeOz = qty * 0.2;
   } else if (["can", "cans", "box", "pack", "package", "bunch", "bag"].includes(u)) {
-    recipeOz = qty * catalogItem.packageQuantityOz;
+    // Guard against Vision LLMs outputting "15 can" when they mean a single "15 oz can"
+    recipeOz = qty >= 6 ? qty : qty * catalogItem.packageQuantityOz;
   } else if (["slice", "slices"].includes(u)) {
     recipeOz = qty * (catalogItem.ozPerSingleCount || 1);
   } else if (["unit", "units", "piece", "pieces", "each", "ct", "count", "fillet", "fillets", "breast", "breasts", "chop", "chops", ""].includes(u)) {

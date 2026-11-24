@@ -840,15 +840,22 @@ function normalizeAiMealsOutput(
       extractionMethod,
       confidence: m.ingredients.some((i) => i.inferredFromTitle) ? "medium" : "high",
       notes: m.notes || undefined,
-      ingredients: m.ingredients.map((ing, idx) => ({
-        id: `${prefix}-${mIdx + 1}-${idx + 1}`,
-        rawText: `${ing.quantity} ${ing.unit} ${ing.name}`,
-        name: ing.name,
-        quantity: ing.quantity,
-        unit: ing.unit,
-        category: ing.category || matchCatalogItem(ing.name).category,
-        inferredFromTitle: Boolean(ing.inferredFromTitle),
-      })),
+      ingredients: m.ingredients.map((ing, idx) => {
+        // Normalize "15 can" / "15.5 can" LLM outputs into "15 oz" so UI & pricing show 1 can rather than 15 cans
+        const normUnit =
+          /^(can|cans|jar|box|pack)$/i.test(ing.unit.trim()) && ing.quantity >= 6
+            ? "oz"
+            : ing.unit;
+        return {
+          id: `${prefix}-${mIdx + 1}-${idx + 1}`,
+          rawText: `${ing.quantity} ${normUnit} ${ing.name}`,
+          name: ing.name,
+          quantity: ing.quantity,
+          unit: normUnit,
+          category: ing.category || matchCatalogItem(ing.name).category,
+          inferredFromTitle: Boolean(ing.inferredFromTitle),
+        };
+      }),
     };
   });
 }
@@ -1171,15 +1178,50 @@ export async function analyzeMultipleMealsWithOpenAI(params: {
   }
 }
 
-// 3. Anthropic Claude Multimodal Vision & Tool-Enforced Structured Extraction
+// 3. Anthropic Claude Multimodal Vision & Tool-Enforced Structured Extraction (auto-discovers active Claude models via /v1/models)
+async function discoverClaudeModels(apiKey: string): Promise<string[]> {
+  const defaults = [
+    "claude-sonnet-4-5",
+    "claude-haiku-4-5",
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5",
+    "claude-sonnet-4-20250514",
+    "claude-3-5-sonnet-latest",
+  ];
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/models", {
+      headers: {
+        "x-api-key": apiKey,
+        "anthropic-version": "2023-06-01",
+      },
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!res.ok) return defaults;
+    const data = (await res.json()) as {
+      data?: Array<{ id?: string }>;
+    };
+    const ids = (data.data || [])
+      .map((m) => m.id || "")
+      .filter((id) => id.includes("sonnet") || id.includes("haiku"));
+    // Prefer sonnet models first for highest culinary vision accuracy, then haiku
+    const sonnets = ids.filter((id) => id.includes("sonnet"));
+    const haikus = ids.filter((id) => id.includes("haiku"));
+    const merged = Array.from(new Set([...sonnets, ...haikus, ...defaults]));
+    if (merged.length > 0) return merged;
+  } catch {
+    // Fall back to defaults
+  }
+  return defaults;
+}
+
 export async function analyzeMultipleMealsWithClaude(params: {
   text?: string;
   images?: Array<{ imageBase64: string; imageMimeType: string }>;
   targetServings: number;
   apiKey: string;
-}): Promise<ExtractedMeal[] | null> {
+}): Promise<{ meals: ExtractedMeal[] | null; modelUsed?: string; error?: string }> {
   const { text, images, targetServings, apiKey } = params;
-  if (!apiKey) return null;
+  if (!apiKey) return { meals: null };
 
   const content: Array<Record<string, unknown>> = [];
   for (const img of images || []) {
@@ -1256,51 +1298,74 @@ export async function analyzeMultipleMealsWithClaude(params: {
     },
   };
 
-  try {
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: {
-        "x-api-key": apiKey,
-        "anthropic-version": "2023-06-01",
-        "content-type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "claude-sonnet-4-20250514",
-        max_tokens: 4096,
-        temperature: 0.15,
-        tools: [
-          {
-            name: "record_extracted_meals",
-            description: "Records structured meals and portioned ingredients extracted from screenshots or text.",
-            input_schema: inputSchema,
-          },
-        ],
-        tool_choice: { type: "tool", name: "record_extracted_meals" },
-        messages: [{ role: "user", content }],
-      }),
-      signal: AbortSignal.timeout(28000),
-    });
+  const candidates = await discoverClaudeModels(apiKey);
+  let lastError = "";
 
-    if (!res.ok) return null;
-    const data = (await res.json()) as {
-      content?: Array<{
-        type?: string;
-        input?: { meals?: RawAiMealItem[] };
-      }>;
-    };
-    const toolBlock = data.content?.find((b) => b.type === "tool_use" && b.input?.meals);
-    if (!toolBlock?.input?.meals) return null;
+  for (const modelId of candidates.slice(0, 4)) {
+    try {
+      const res = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: {
+          "x-api-key": apiKey,
+          "anthropic-version": "2023-06-01",
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({
+          model: modelId,
+          max_tokens: 4096,
+          temperature: 0.15,
+          tools: [
+            {
+              name: "record_extracted_meals",
+              description:
+                "Records structured meals and portioned ingredients extracted from screenshots or text.",
+              input_schema: inputSchema,
+            },
+          ],
+          tool_choice: { type: "tool", name: "record_extracted_meals" },
+          messages: [{ role: "user", content }],
+        }),
+        signal: AbortSignal.timeout(28000),
+      });
 
-    const hasImages = Boolean(images && images.length > 0);
-    return normalizeAiMealsOutput(
-      toolBlock.input.meals,
-      hasImages ? "claude-vision" : "claude-text",
-      "cld",
-      text
-    );
-  } catch {
-    return null;
+      if (!res.ok) {
+        const errBody = await res.text().catch(() => "");
+        lastError = `Claude (${modelId}) returned HTTP ${res.status}${
+          errBody ? `: ${errBody.slice(0, 140)}` : ""
+        }`;
+        if (res.status === 401 || res.status === 403 || (res.status === 400 && errBody.includes("credit balance"))) {
+          break;
+        }
+        continue;
+      }
+
+      const data = (await res.json()) as {
+        content?: Array<{
+          type?: string;
+          input?: { meals?: RawAiMealItem[] };
+        }>;
+      };
+      const toolBlock = data.content?.find(
+        (b) => b.type === "tool_use" && b.input?.meals
+      );
+      if (!toolBlock?.input?.meals) continue;
+
+      const hasImages = Boolean(images && images.length > 0);
+      const meals = normalizeAiMealsOutput(
+        toolBlock.input.meals,
+        hasImages ? "claude-vision" : "claude-text",
+        "cld",
+        text
+      );
+      if (meals && meals.length > 0) {
+        return { meals, modelUsed: modelId };
+      }
+    } catch (e) {
+      lastError = e instanceof Error ? e.message : "Claude request failed";
+    }
   }
+
+  return { meals: null, error: lastError || "Claude did not return structured meals." };
 }
 
 // Unified AI Router supporting Gemini, OpenAI (ChatGPT), and Anthropic (Claude) with automatic fallback & error reporting
@@ -1378,18 +1443,18 @@ export async function analyzeMultipleMealsWithAI(params: {
       id: "claude",
       key: anthropicKey,
       run: async (apiKey) => {
-        const meals = await analyzeMultipleMealsWithClaude({
+        const out = await analyzeMultipleMealsWithClaude({
           text,
           images,
           targetServings,
           apiKey,
         });
         return {
-          meals,
-          label: hasImg
-            ? "Anthropic Claude Sonnet Vision API"
-            : "Anthropic Claude Sonnet Parser",
-          error: meals ? undefined : "Claude API call failed — verify your ANTHROPIC_API_KEY and credits.",
+          meals: out.meals,
+          label: `Anthropic Claude (${out.modelUsed || "Sonnet"}) ${
+            hasImg ? "Vision API" : "Parser"
+          }`,
+          error: out.error,
         };
       },
     },

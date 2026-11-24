@@ -281,6 +281,20 @@ export function IngredientTable({
           </div>
         </div>
       </div>
+
+      {/* Telemetry Footer showing exact AI model / OCR analyzer & pricing sources */}
+      {(meal.analyzerUsed || (meal.pricingSources && meal.pricingSources.length > 0)) && (
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 text-[12px] text-[var(--muted-foreground)]">
+          {meal.analyzerUsed && (
+            <span>
+              Analyzer: <strong className="font-medium text-[var(--foreground)]">{meal.analyzerUsed}</strong>
+            </span>
+          )}
+          {meal.pricingSources && meal.pricingSources.length > 0 && (
+            <span>Sources: {meal.pricingSources.join(" · ")}</span>
+          )}
+        </div>
+      )}
     </section>
   );
 }

@@ -173,33 +173,41 @@ with Kale, Pearl Pasta & Parmesan
       expect(openaiRes?.meals?.[0].extractionMethod).toBe("openai-text");
       expect(openaiRes?.meals?.[0].mealTitle).toBe("Seared Duck Breast");
 
-      // 2. Mock Anthropic Claude Tool-Use response
-      globalThis.fetch = vi.fn().mockResolvedValueOnce({
-        ok: true,
-        json: async () => ({
-          content: [
-            {
-              type: "tool_use",
-              name: "record_extracted_meals",
-              input: {
-                meals: [
-                  {
-                    mealTitle: "Miso Glazed Salmon",
-                    ingredients: [
-                      {
-                        name: "Atlantic Salmon",
-                        quantity: 10,
-                        unit: "oz",
-                        category: "protein",
-                      },
-                    ],
-                  },
-                ],
+      // 2. Mock Anthropic Claude /v1/models discovery + /v1/messages Tool-Use response
+      globalThis.fetch = vi
+        .fn()
+        .mockResolvedValueOnce({
+          ok: true,
+          json: async () => ({
+            data: [{ id: "claude-sonnet-4-5" }],
+          }),
+        })
+        .mockResolvedValueOnce({
+          ok: true,
+          json: async () => ({
+            content: [
+              {
+                type: "tool_use",
+                name: "record_extracted_meals",
+                input: {
+                  meals: [
+                    {
+                      mealTitle: "Miso Glazed Salmon",
+                      ingredients: [
+                        {
+                          name: "Atlantic Salmon",
+                          quantity: 10,
+                          unit: "oz",
+                          category: "protein",
+                        },
+                      ],
+                    },
+                  ],
+                },
               },
-            },
-          ],
-        }),
-      }) as unknown as typeof fetch;
+            ],
+          }),
+        }) as unknown as typeof fetch;
 
       const claudeRes = await analyzeMultipleMealsWithAI({
         images: [{ imageBase64: "dGVzdA==", imageMimeType: "image/jpeg" }],

@@ -206,8 +206,8 @@ export default function HomePage() {
     }
 
     fetch("/api/status")
-      .then((r) => r.json())
-      .then((s: ServerStatus) => setServerStatus(s))
+      .then((r) => r.json() as Promise<ServerStatus>)
+      .then((s) => setServerStatus(s))
       .catch(() => {});
   }, []);
 
@@ -343,7 +343,12 @@ export default function HomePage() {
           }),
         });
 
-        const cloudData = await cloudRes.json();
+        const cloudData = (await cloudRes.json()) as MultiMealEvaluationResponse &
+          Partial<ValueEvaluationResult> & {
+            aiFallbackRequired?: boolean;
+            aiWarning?: string;
+            error?: string;
+          };
         if (cloudRes.ok && !cloudData.aiFallbackRequired) {
           const multi = cloudData as MultiMealEvaluationResponse;
           const evalList =
@@ -404,7 +409,8 @@ export default function HomePage() {
         }),
       });
 
-      const data = await res.json();
+      const data = (await res.json()) as MultiMealEvaluationResponse &
+        Partial<ValueEvaluationResult> & { error?: string };
       if (!res.ok) {
         throw new Error(data.error || "Could not evaluate meal value.");
       }
@@ -471,7 +477,7 @@ export default function HomePage() {
               keys: apiKeys,
             }),
           });
-          const data = await res.json();
+          const data = (await res.json()) as ValueEvaluationResult & { error?: string };
           if (!res.ok) throw new Error(data.error || "Repricing failed");
           return mapEvaluationToMeal(data as ValueEvaluationResult, idx);
         })
@@ -601,6 +607,14 @@ export default function HomePage() {
           {/* Right Results Column (hidden when Empty & not loading per Section 8) */}
           {(isEvaluating || (activeMeal && activeMealMetrics)) && (
             <div className="w-full min-w-0 min-[900px]:flex-[999_1_560px]">
+              {warningMsg && (
+                <div
+                  role="status"
+                  className="mb-4 rounded-xl border border-[var(--ok-border)] bg-[var(--ok-bg)] px-4 py-3 text-[14px] text-[var(--ok-fg)]"
+                >
+                  {warningMsg}
+                </div>
+              )}
               {isEvaluating ? (
                 <LoadingSkeleton />
               ) : (
