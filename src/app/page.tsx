@@ -22,6 +22,7 @@ import {
 } from "@/lib/sample-data";
 import {
   ApiKeysOverride,
+  DEFAULT_GEMINI_API_KEY,
   ExtractedIngredient,
   MealServiceName,
   MultiMealEvaluationResponse,
@@ -166,7 +167,9 @@ export default function HomePage() {
   const [aboutOpen, setAboutOpen] = React.useState(false);
   const [infraOpen, setInfraOpen] = React.useState(false);
   const [keysOpen, setKeysOpen] = React.useState(false);
-  const [apiKeys, setApiKeys] = React.useState<ApiKeysOverride>({});
+  const [apiKeys, setApiKeys] = React.useState<ApiKeysOverride>({
+    geminiApiKey: DEFAULT_GEMINI_API_KEY,
+  });
   const [serverStatus, setServerStatus] = React.useState<ServerStatus | null>(null);
 
   // Form inputs (initialized with the Build Spec Section 7 4-meal reference set)
@@ -199,7 +202,13 @@ export default function HomePage() {
     try {
       const saved = localStorage.getItem(LOCAL_KEYS_STORAGE);
       if (saved) {
-        setApiKeys(JSON.parse(saved) as ApiKeysOverride);
+        const parsed = JSON.parse(saved) as ApiKeysOverride;
+        setApiKeys({
+          ...parsed,
+          geminiApiKey: parsed.geminiClearedByUser
+            ? parsed.geminiApiKey
+            : parsed.geminiApiKey || DEFAULT_GEMINI_API_KEY,
+        });
       }
     } catch {
       // Ignore storage error
@@ -315,7 +324,7 @@ export default function HomePage() {
           apiKeys.geminiApiKey ||
             apiKeys.openaiApiKey ||
             apiKeys.anthropicApiKey ||
-            serverStatus?.geminiServerConfigured ||
+            (!apiKeys.geminiClearedByUser && serverStatus?.geminiServerConfigured) ||
             serverStatus?.openaiServerConfigured ||
             serverStatus?.anthropicServerConfigured
         );
@@ -523,7 +532,8 @@ export default function HomePage() {
       ? "ChatGPT Vision Connected"
       : apiKeys.anthropicApiKey || serverStatus?.anthropicServerConfigured
       ? "Claude Vision Connected"
-      : apiKeys.geminiApiKey || serverStatus?.geminiServerConfigured
+      : apiKeys.geminiApiKey ||
+        (!apiKeys.geminiClearedByUser && serverStatus?.geminiServerConfigured)
       ? "Gemini Vision Connected"
       : null;
 

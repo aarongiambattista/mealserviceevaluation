@@ -2,6 +2,7 @@ import { GROCERY_CATALOG, matchCatalogItem } from "./grocery-catalog";
 import {
   AiProviderPreference,
   ApiKeysOverride,
+  DEFAULT_GEMINI_API_KEY,
   ExtractedIngredient,
   ExtractedMeal,
   IngredientCategory,
@@ -860,14 +861,15 @@ function normalizeAiMealsOutput(
   });
 }
 
-// 1. Google Gemini Multimodal Vision & Structured Extraction (prioritizes GA Free-Tier Flash models, skips 0-quota preview/omni models)
+// 1. Google Gemini Multimodal Vision & Structured Extraction (prioritizes active 3.x GA Flash models, skips 0-quota preview/omni & retired 2.5 models)
 async function discoverGeminiFlashModels(apiKey: string): Promise<string[]> {
   const preferredGaModels = [
-    "gemini-2.5-flash",
-    "gemini-2.0-flash",
     "gemini-3.8-flash",
+    "gemini-3.6-flash",
     "gemini-3.5-flash-lite",
-    "gemini-flash-latest",
+    "gemini-3.1-flash-lite",
+    "gemini-flash-lite-latest",
+    "gemini-2.5-flash",
   ];
   try {
     const res = await fetch(
@@ -987,7 +989,7 @@ export async function analyzeMultipleMealsWithGemini(params: {
   const candidateModels = await discoverGeminiFlashModels(apiKey);
   let lastError = "";
 
-  for (const modelId of candidateModels.slice(0, 4)) {
+  for (const modelId of candidateModels.slice(0, 6)) {
     try {
       const res = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
@@ -1014,7 +1016,7 @@ export async function analyzeMultipleMealsWithGemini(params: {
           errBody ? `: ${errBody.slice(0, 140)}` : ""
         }`;
         // Stop immediately only if the API key itself is invalid/unauthorized (400/401/403).
-        // On 404 (retired model) or 429 (per-model quota = 0 on preview/tier), continue trying the next Flash model!
+        // On 404 (retired model), 429 (per-model quota = 0), or 503 (temporary model demand spike), continue trying the next Flash model!
         if (res.status === 401 || res.status === 403 || (res.status === 400 && errBody.includes("API_KEY_INVALID"))) {
           break;
         }
@@ -1022,9 +1024,15 @@ export async function analyzeMultipleMealsWithGemini(params: {
       }
 
       const data = (await res.json()) as {
-        candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+        candidates?: Array<{
+          content?: { parts?: Array<{ text?: string; thought?: boolean }> };
+        }>;
       };
-      const jsonText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+      const respParts = data.candidates?.[0]?.content?.parts || [];
+      const answerPart =
+        respParts.find((p) => !p.thought && typeof p.text === "string") ||
+        respParts[respParts.length - 1];
+      const jsonText = answerPart?.text;
       if (!jsonText) continue;
 
       const parsed = JSON.parse(jsonText) as { meals?: RawAiMealItem[] };
@@ -1383,7 +1391,9 @@ export async function analyzeMultipleMealsWithAI(params: {
   const pref: AiProviderPreference = keys?.preferredAiProvider || "auto";
   if (pref === "local") return null;
 
-  const geminiKey = keys?.geminiApiKey || process.env.GEMINI_API_KEY || "";
+  const geminiKey = keys?.geminiClearedByUser
+    ? keys?.geminiApiKey || process.env.GEMINI_API_KEY || ""
+    : keys?.geminiApiKey || process.env.GEMINI_API_KEY || DEFAULT_GEMINI_API_KEY;
   const openaiKey = keys?.openaiApiKey || process.env.OPENAI_API_KEY || "";
   const anthropicKey = keys?.anthropicApiKey || process.env.ANTHROPIC_API_KEY || "";
 
@@ -1462,7 +1472,12 @@ export async function analyzeMultipleMealsWithAI(params: {
 
   const ordered =
     pref === "auto"
-      ? providers
+      ? geminiKey === DEFAULT_GEMINI_API_KEY && (openaiKey || anthropicKey)
+        ? [
+            ...providers.filter((p) => p.id !== "gemini"),
+            ...providers.filter((p) => p.id === "gemini"),
+          ]
+        : providers
       : [
           ...providers.filter((p) => p.id === pref),
           ...providers.filter((p) => p.id !== pref),

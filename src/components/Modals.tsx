@@ -17,7 +17,11 @@ import {
   Store,
   X,
 } from "lucide-react";
-import { AiProviderPreference, ApiKeysOverride } from "@/lib/types";
+import {
+  AiProviderPreference,
+  ApiKeysOverride,
+  DEFAULT_GEMINI_API_KEY,
+} from "@/lib/types";
 
 export interface ServerStatus {
   geminiServerConfigured: boolean;
@@ -317,10 +321,13 @@ export function ApiKeysModal({
   keys: ApiKeysOverride;
   onSave: (updated: ApiKeysOverride) => void;
 }) {
+  const resolveDefaultGemini = (k: ApiKeysOverride) =>
+    k.geminiClearedByUser ? k.geminiApiKey || "" : k.geminiApiKey || DEFAULT_GEMINI_API_KEY;
+
   const [preferredAi, setPreferredAi] = React.useState<AiProviderPreference>(
     keys.preferredAiProvider || "auto"
   );
-  const [geminiKey, setGeminiKey] = React.useState(keys.geminiApiKey || "");
+  const [geminiKey, setGeminiKey] = React.useState(resolveDefaultGemini(keys));
   const [openaiKey, setOpenaiKey] = React.useState(keys.openaiApiKey || "");
   const [anthropicKey, setAnthropicKey] = React.useState(keys.anthropicApiKey || "");
   const [krogerId, setKrogerId] = React.useState(keys.krogerClientId || "");
@@ -328,7 +335,7 @@ export function ApiKeysModal({
 
   React.useEffect(() => {
     setPreferredAi(keys.preferredAiProvider || "auto");
-    setGeminiKey(keys.geminiApiKey || "");
+    setGeminiKey(resolveDefaultGemini(keys));
     setOpenaiKey(keys.openaiApiKey || "");
     setAnthropicKey(keys.anthropicApiKey || "");
     setKrogerId(keys.krogerClientId || "");
@@ -344,13 +351,13 @@ export function ApiKeysModal({
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-semibold text-zinc-700">
               <KeyRound className="h-3.5 w-3.5" />
-              Optional Live Integrations
+              Live AI &amp; Grocery Integrations
             </span>
             <h2 className="mt-1.5 text-lg font-bold text-zinc-900">
               AI Vision (Gemini, ChatGPT, Claude) &amp; Kroger Pricing
             </h2>
             <p className="text-xs text-zinc-500">
-              Meal Kit Value works out-of-the-box with zero keys. Add any AI key below (or in <code className="rounded bg-zinc-100 px-1">.env.local</code>) for multimodal screenshot vision.
+              A default Google Gemini key is pre-filled for everyone out of the box. You can override it anytime with your own Gemini, ChatGPT, or Claude key.
             </p>
           </div>
           <button
@@ -371,12 +378,53 @@ export function ApiKeysModal({
               onChange={(e) => setPreferredAi(e.target.value as AiProviderPreference)}
               className="mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs font-medium text-zinc-900 focus:border-emerald-600 focus:outline-hidden"
             >
-              <option value="auto">Auto (Use whichever API key is provided)</option>
+              <option value="auto">Auto (Default Gemini Flash, or custom key if entered)</option>
+              <option value="gemini">Google Gemini (Gemini 3.x Flash Vision)</option>
               <option value="openai">ChatGPT / OpenAI (gpt-4o-mini Vision)</option>
-              <option value="claude">Claude / Anthropic (claude-sonnet-4 Vision)</option>
-              <option value="gemini">Google Gemini (gemini-2.5-flash Vision)</option>
+              <option value="claude">Claude / Anthropic (claude-sonnet-4-5 Vision)</option>
               <option value="local">Local OCR Only (Disable Cloud AI)</option>
             </select>
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between">
+              <label className="text-xs font-semibold text-zinc-800">
+                Google Gemini API Key{" "}
+                <span className="font-normal text-emerald-700">
+                  {geminiKey === DEFAULT_GEMINI_API_KEY
+                    ? "(Default key active)"
+                    : geminiKey
+                    ? "(Custom key)"
+                    : ""}
+                </span>
+              </label>
+              <div className="flex items-center gap-3">
+                {geminiKey !== DEFAULT_GEMINI_API_KEY && (
+                  <button
+                    type="button"
+                    onClick={() => setGeminiKey(DEFAULT_GEMINI_API_KEY)}
+                    className="text-xs font-medium text-zinc-600 underline hover:text-zinc-900"
+                  >
+                    Restore default
+                  </button>
+                )}
+                <a
+                  href="https://aistudio.google.com/apikey"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 hover:underline"
+                >
+                  Google AI Studio <ExternalLink className="h-3 w-3" />
+                </a>
+              </div>
+            </div>
+            <input
+              type="password"
+              value={geminiKey}
+              onChange={(e) => setGeminiKey(e.target.value)}
+              placeholder="AQ... or AIzaSy..."
+              className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-hidden"
+            />
           </div>
 
           <div>
@@ -425,29 +473,6 @@ export function ApiKeysModal({
             />
           </div>
 
-          <div>
-            <div className="flex items-center justify-between">
-              <label className="text-xs font-semibold text-zinc-800">
-                Google Gemini API Key
-              </label>
-              <a
-                href="https://aistudio.google.com/apikey"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 hover:underline"
-              >
-                Google AI Studio <ExternalLink className="h-3 w-3" />
-              </a>
-            </div>
-            <input
-              type="password"
-              value={geminiKey}
-              onChange={(e) => setGeminiKey(e.target.value)}
-              placeholder="AIzaSy..."
-              className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-hidden"
-            />
-          </div>
-
           <div className="border-t border-zinc-100 pt-3">
             <div className="flex items-center justify-between">
               <label className="text-xs font-semibold text-zinc-800">
@@ -482,43 +507,65 @@ export function ApiKeysModal({
 
           <div className="flex items-center gap-2 rounded-lg bg-zinc-50 p-2.5 text-xs text-zinc-500">
             <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
-            Stored locally in your browser&apos;s localStorage and sent only to your app&apos;s backend API route.
+            Overrides are stored locally in your browser&apos;s localStorage and sent only to your app&apos;s backend API route.
           </div>
         </div>
 
-        <div className="mt-5 flex justify-end gap-2">
+        <div className="mt-5 flex flex-wrap justify-between gap-2">
           <button
+            type="button"
             onClick={() => {
               setPreferredAi("auto");
-              setGeminiKey("");
+              setGeminiKey(DEFAULT_GEMINI_API_KEY);
               setOpenaiKey("");
               setAnthropicKey("");
               setKrogerId("");
               setKrogerSecret("");
-              onSave({});
+              onSave({ geminiApiKey: DEFAULT_GEMINI_API_KEY, geminiClearedByUser: false });
               onClose();
             }}
-            className="rounded-lg border border-zinc-200 px-3.5 py-2 text-xs font-medium text-zinc-600 hover:bg-zinc-50"
+            className="rounded-lg border border-zinc-200 px-3.5 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-50"
           >
-            Clear Keys
+            Reset to Default
           </button>
-          <button
-            onClick={() => {
-              onSave({
-                preferredAiProvider: preferredAi,
-                geminiApiKey: geminiKey.trim() || undefined,
-                openaiApiKey: openaiKey.trim() || undefined,
-                anthropicApiKey: anthropicKey.trim() || undefined,
-                krogerClientId: krogerId.trim() || undefined,
-                krogerClientSecret: krogerSecret.trim() || undefined,
-              });
-              onClose();
-            }}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-zinc-800"
-          >
-            <CheckCircle2 className="h-3.5 w-3.5" />
-            Save Settings
-          </button>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setPreferredAi("auto");
+                setGeminiKey("");
+                setOpenaiKey("");
+                setAnthropicKey("");
+                setKrogerId("");
+                setKrogerSecret("");
+                onSave({ geminiClearedByUser: true });
+                onClose();
+              }}
+              className="rounded-lg border border-zinc-200 px-3.5 py-2 text-xs font-medium text-zinc-600 hover:bg-zinc-50"
+            >
+              Clear All Keys
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                const trimmedGemini = geminiKey.trim();
+                onSave({
+                  preferredAiProvider: preferredAi,
+                  geminiApiKey: trimmedGemini || undefined,
+                  geminiClearedByUser: !trimmedGemini,
+                  openaiApiKey: openaiKey.trim() || undefined,
+                  anthropicApiKey: anthropicKey.trim() || undefined,
+                  krogerClientId: krogerId.trim() || undefined,
+                  krogerClientSecret: krogerSecret.trim() || undefined,
+                });
+                onClose();
+              }}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-zinc-800"
+            >
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              Save Settings
+            </button>
+          </div>
         </div>
       </div>
     </div>
