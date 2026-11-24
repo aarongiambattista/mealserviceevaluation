@@ -30,3 +30,4 @@ jobs:
           NODE_VERSION: "22"
           NPM_CONFIG_LEGACY_PEER_DEPS: "true"
           BUILD_STANDALONE: "true"
+          NEXT_PUBLIC_DEFAULT_GEMINI_API_KEY: ${{ secrets.NEXT_PUBLIC_DEFAULT_GEMINI_API_KEY }}

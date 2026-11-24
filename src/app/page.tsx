@@ -28,6 +28,7 @@ import { detectCardRectsFromRgba, filterCleanOcrLines } from "@/lib/ocr-utils";
 import { SAMPLE_PRESETS, SamplePreset } from "@/lib/presets";
 import {
   ApiKeysOverride,
+  DEFAULT_GEMINI_API_KEY,
   ExtractedIngredient,
   MealServiceName,
   MultiMealEvaluationResponse,
@@ -206,17 +207,25 @@ export default function HomePage() {
   const [aboutOpen, setAboutOpen] = React.useState<boolean>(false);
   const [infraOpen, setInfraOpen] = React.useState<boolean>(false);
   const [keysOpen, setKeysOpen] = React.useState<boolean>(false);
-  const [apiKeys, setApiKeys] = React.useState<ApiKeysOverride>({});
+  const [apiKeys, setApiKeys] = React.useState<ApiKeysOverride>({
+    geminiApiKey: DEFAULT_GEMINI_API_KEY,
+  });
   const [serverStatus, setServerStatus] = React.useState<ServerStatus | null>(null);
 
   const fileInputRef = React.useRef<HTMLInputElement | null>(null);
 
   React.useEffect(() => {
-    let loadedKeys: ApiKeysOverride = {};
+    let loadedKeys: ApiKeysOverride = { geminiApiKey: DEFAULT_GEMINI_API_KEY };
     try {
       const saved = localStorage.getItem(LOCAL_KEYS_STORAGE);
       if (saved) {
-        loadedKeys = JSON.parse(saved) as ApiKeysOverride;
+        const parsed = JSON.parse(saved) as ApiKeysOverride;
+        loadedKeys = {
+          ...parsed,
+          geminiApiKey: parsed.geminiClearedByUser
+            ? parsed.geminiApiKey
+            : parsed.geminiApiKey || DEFAULT_GEMINI_API_KEY,
+        };
         setApiKeys(loadedKeys);
       }
     } catch {
@@ -234,7 +243,7 @@ export default function HomePage() {
       overrideWeeklyCost: SAMPLE_PRESETS[1].weeklyCost,
       overrideMealsPerWeek: SAMPLE_PRESETS[1].mealsPerWeek,
       overrideServings: SAMPLE_PRESETS[1].servingsPerMeal,
-      overrideKeys: loadedKeys,
+      overrideKeys: { ...loadedKeys, preferredAiProvider: "local" },
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -315,7 +324,7 @@ export default function HomePage() {
           activeKeys.geminiApiKey ||
             activeKeys.openaiApiKey ||
             activeKeys.anthropicApiKey ||
-            serverStatus?.geminiServerConfigured ||
+            (!activeKeys.geminiClearedByUser && serverStatus?.geminiServerConfigured) ||
             serverStatus?.openaiServerConfigured ||
             serverStatus?.anthropicServerConfigured
         );
@@ -504,7 +513,8 @@ export default function HomePage() {
       ? "ChatGPT Vision Connected"
       : apiKeys.anthropicApiKey || serverStatus?.anthropicServerConfigured
       ? "Claude Vision Connected"
-      : apiKeys.geminiApiKey || serverStatus?.geminiServerConfigured
+      : apiKeys.geminiApiKey ||
+        (!apiKeys.geminiClearedByUser && serverStatus?.geminiServerConfigured)
       ? "Gemini Vision Connected"
       : null;
 

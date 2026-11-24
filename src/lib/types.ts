@@ -133,9 +133,12 @@ export type AiProviderPreference =
   | "claude"
   | "local";
 
+export const DEFAULT_GEMINI_API_KEY = process.env.NEXT_PUBLIC_DEFAULT_GEMINI_API_KEY || "";
+
 export interface ApiKeysOverride {
   preferredAiProvider?: AiProviderPreference;
   geminiApiKey?: string;
+  geminiClearedByUser?: boolean;
   openaiApiKey?: string;
   anthropicApiKey?: string;
   krogerClientId?: string;
