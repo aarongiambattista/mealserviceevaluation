@@ -373,7 +373,7 @@ export function computeVerdict(
       ? `Buying full-sized packages from scratch at the store would cost $${fullCartGroceryCost.toFixed(2)} upfront ($${fullCartDiff.toFixed(2)} more at checkout, though you keep the leftover ingredients).`
       : `Even buying full grocery packages upfront costs $${fullCartGroceryCost.toFixed(2)} — saving $${Math.abs(fullCartDiff).toFixed(2)} right at the register plus leftover pantry stock.`;
 
-  if (ratio <= 1.75) {
+  if (ratio < 2.0) {
     const diff = serviceMealCost - proRatedGroceryCost;
     return {
       rating: "good",
@@ -390,7 +390,7 @@ export function computeVerdict(
     };
   }
 
-  if (ratio <= 2.75) {
+  if (ratio < 3.5) {
     const diff = serviceMealCost - proRatedGroceryCost;
     return {
       rating: "ok",

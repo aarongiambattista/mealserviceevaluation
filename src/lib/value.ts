@@ -40,7 +40,7 @@ export interface ComputedMealMetrics {
 }
 
 export const verdictOf = (ratio: number): Verdict =>
-  ratio <= 1.75 ? "good" : ratio <= 2.75 ? "ok" : "bad";
+  ratio < 2.0 ? "good" : ratio < 3.5 ? "ok" : "bad";
 
 export function verdictBadgeLabel(v: Verdict): "GOOD VALUE" | "OK VALUE" | "BAD VALUE" {
   if (v === "good") return "GOOD VALUE";
@@ -115,7 +115,7 @@ export function computeMealMetrics(params: {
   const ratio = perMeal / safeCost;
   const share = perMeal > 0 ? cost / perMeal : 0;
   const markup = perMeal - cost;
-  const gaugePos = Math.min(0.97, Math.max(0.03, (ratio - 0.8) / 3.0));
+  const gaugePos = Math.min(0.97, Math.max(0.03, (ratio - 0.8) / 3.7));
   const verdict = verdictOf(ratio);
 
   const basisPhrase =

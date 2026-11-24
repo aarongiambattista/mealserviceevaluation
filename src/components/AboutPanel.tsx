@@ -50,11 +50,11 @@ export function AboutPanel({
           </h3>
           <p className="text-[14px] leading-relaxed text-[var(--muted-foreground)]">
             Ratio equals your plan cost per meal divided by store ingredient cost.{" "}
-            <strong className="font-semibold text-[var(--good-fg)]">Good value (&le;1.75x)</strong>{" "}
+            <strong className="font-semibold text-[var(--good-fg)]">Good value (&lt;2x)</strong>{" "}
             has low convenience markup;{" "}
-            <strong className="font-semibold text-[var(--ok-fg)]">OK value (1.75–2.75x)</strong>{" "}
+            <strong className="font-semibold text-[var(--ok-fg)]">OK value (2x–3.5x)</strong>{" "}
             reflects standard delivery convenience;{" "}
-            <strong className="font-semibold text-[var(--bad-fg)]">Bad value (&gt;2.75x)</strong>{" "}
+            <strong className="font-semibold text-[var(--bad-fg)]">Bad value (&ge;3.5x)</strong>{" "}
             flags steep markups on low-cost staples.
           </p>
         </div>

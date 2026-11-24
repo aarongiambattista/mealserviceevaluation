@@ -106,16 +106,16 @@ export function AboutModal({
             <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
               <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3">
                 <div className="inline-block rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-bold text-white uppercase">
-                  Good Value (&le; 1.75x)
+                  Good Value (&lt; 2.0x)
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-emerald-950">
-                  Your meal kit charges <strong>&le; 75%</strong> above raw portioned grocery ingredients — and often <em>beats</em> full-package checkout at the store. Once doorstep delivery, recipe curation, and zero spoiled leftovers are factored in, this is a strong deal.
+                  Your meal kit charges <strong>under 2x</strong> raw portioned grocery ingredients — and often matches or beats full-package checkout at the store. Once doorstep delivery, recipe curation, and zero spoiled leftovers are factored in, this is a strong deal.
                 </p>
               </div>
 
               <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3">
                 <div className="inline-block rounded-full bg-amber-500 px-2.5 py-0.5 text-[11px] font-bold text-zinc-950 uppercase">
-                  OK Value (1.75x – 2.75x)
+                  OK Value (2.0x – 3.5x)
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-amber-950">
                   Moderate convenience markup typical of mainstream chicken, pork, or turkey meal kits. Usually close to break-even with buying full packages from scratch at the supermarket; worthwhile if saving a store trip matters to you.
@@ -124,10 +124,10 @@ export function AboutModal({
 
               <div className="rounded-xl border border-rose-200 bg-rose-50/70 p-3">
                 <div className="inline-block rounded-full bg-rose-600 px-2.5 py-0.5 text-[11px] font-bold text-white uppercase">
-                  Bad Value (&gt; 2.75x)
+                  Bad Value (&ge; 3.5x)
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-rose-950">
-                  Heavy markup — paying nearly <strong>3x–4x+</strong> the raw food cost. Most common when premium meal plans charge full entrée prices (\$24–\$30+) for inexpensive pasta, rice, chickpea, or veggie dishes.
+                  Heavy markup — paying <strong>3.5x or more</strong> above raw food cost. Most common when premium meal plans charge full entrée prices (\$24–\$30+) for inexpensive pasta, rice, chickpea, or veggie dishes.
                 </p>
               </div>
             </div>

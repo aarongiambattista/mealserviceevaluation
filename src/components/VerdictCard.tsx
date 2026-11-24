@@ -273,11 +273,11 @@ export function VerdictCard({
                   <div className="flex h-full w-full overflow-hidden rounded-full">
                     <div
                       className="h-full bg-[#10b981]"
-                      style={{ width: "31.7%" }}
+                      style={{ width: "32.4%" }}
                     />
                     <div
                       className="h-full bg-[#f59e0b]"
-                      style={{ width: "33.3%" }}
+                      style={{ width: "40.6%" }}
                     />
                     <div className="h-full flex-1 bg-[#f43f5e]" />
                   </div>
@@ -292,17 +292,17 @@ export function VerdictCard({
                   <span className="absolute left-0">0.8x</span>
                   <span
                     className="absolute -translate-x-1/2"
-                    style={{ left: "31.7%" }}
+                    style={{ left: "32.4%" }}
                   >
-                    1.75x
+                    2.0x
                   </span>
                   <span
                     className="absolute -translate-x-1/2"
-                    style={{ left: "65%" }}
+                    style={{ left: "73%" }}
                   >
-                    2.75x
+                    3.5x
                   </span>
-                  <span className="absolute right-0">3.8x+</span>
+                  <span className="absolute right-0">4.5x+</span>
                 </div>
               </div>
             </div>
