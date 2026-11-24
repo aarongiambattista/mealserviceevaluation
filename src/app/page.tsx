@@ -224,8 +224,8 @@ export default function HomePage() {
     }
 
     fetch("/api/status")
-      .then((r) => r.json())
-      .then((s: ServerStatus) => setServerStatus(s))
+      .then((r) => r.json() as Promise<ServerStatus>)
+      .then((s) => setServerStatus(s))
       .catch(() => {});
 
     void triggerAnalysis({
@@ -346,7 +346,12 @@ export default function HomePage() {
           }),
         });
 
-        const cloudData = await cloudRes.json();
+        const cloudData = (await cloudRes.json()) as MultiMealEvaluationResponse &
+          Partial<ValueEvaluationResult> & {
+            aiFallbackRequired?: boolean;
+            aiWarning?: string;
+            error?: string;
+          };
         if (cloudRes.ok && !cloudData.aiFallbackRequired) {
           const multi = cloudData as MultiMealEvaluationResponse;
           const evalList =
@@ -401,7 +406,8 @@ export default function HomePage() {
         }),
       });
 
-      const data = await res.json();
+      const data = (await res.json()) as MultiMealEvaluationResponse &
+        Partial<ValueEvaluationResult> & { error?: string };
       if (!res.ok) throw new Error(data.error || "Failed to evaluate meals");
 
       const multi = data as MultiMealEvaluationResponse;
@@ -473,7 +479,7 @@ export default function HomePage() {
               keys: apiKeys,
             }),
           });
-          const data = await res.json();
+          const data = (await res.json()) as ValueEvaluationResult & { error?: string };
           if (!res.ok) throw new Error(data.error || "Repricing failed");
           return data as ValueEvaluationResult;
         })

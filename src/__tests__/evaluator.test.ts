@@ -122,9 +122,10 @@ with Kale, Pearl Pasta & Parmesan
     });
     expect(dinnerlyEval.verdict.rating).toBe("good");
 
-    expect(computeVerdict(16, 10, 18, "Dinnerly").rating).toBe("good");
-    expect(computeVerdict(22, 10, 22, "HelloFresh").rating).toBe("ok");
-    expect(computeVerdict(30, 10, 20, "Blue Apron").rating).toBe("bad");
+    expect(computeVerdict(19, 10, 18, "Dinnerly").rating).toBe("good");
+    expect(computeVerdict(20, 10, 22, "HelloFresh").rating).toBe("ok");
+    expect(computeVerdict(34.9, 10, 22, "HelloFresh").rating).toBe("ok");
+    expect(computeVerdict(35, 10, 20, "Blue Apron").rating).toBe("bad");
   });
 
   it("routes OpenAI (ChatGPT) and Anthropic (Claude) Vision API keys cleanly", async () => {
@@ -172,33 +173,41 @@ with Kale, Pearl Pasta & Parmesan
       expect(openaiRes?.meals?.[0].extractionMethod).toBe("openai-text");
       expect(openaiRes?.meals?.[0].mealTitle).toBe("Seared Duck Breast");
 
-      // 2. Mock Anthropic Claude Tool-Use response
-      globalThis.fetch = vi.fn().mockResolvedValueOnce({
-        ok: true,
-        json: async () => ({
-          content: [
-            {
-              type: "tool_use",
-              name: "record_extracted_meals",
-              input: {
-                meals: [
-                  {
-                    mealTitle: "Miso Glazed Salmon",
-                    ingredients: [
-                      {
-                        name: "Atlantic Salmon",
-                        quantity: 10,
-                        unit: "oz",
-                        category: "protein",
-                      },
-                    ],
-                  },
-                ],
+      // 2. Mock Anthropic Claude /v1/models discovery + /v1/messages Tool-Use response
+      globalThis.fetch = vi
+        .fn()
+        .mockResolvedValueOnce({
+          ok: true,
+          json: async () => ({
+            data: [{ id: "claude-sonnet-4-5" }],
+          }),
+        })
+        .mockResolvedValueOnce({
+          ok: true,
+          json: async () => ({
+            content: [
+              {
+                type: "tool_use",
+                name: "record_extracted_meals",
+                input: {
+                  meals: [
+                    {
+                      mealTitle: "Miso Glazed Salmon",
+                      ingredients: [
+                        {
+                          name: "Atlantic Salmon",
+                          quantity: 10,
+                          unit: "oz",
+                          category: "protein",
+                        },
+                      ],
+                    },
+                  ],
+                },
               },
-            },
-          ],
-        }),
-      }) as unknown as typeof fetch;
+            ],
+          }),
+        }) as unknown as typeof fetch;
 
       const claudeRes = await analyzeMultipleMealsWithAI({
         images: [{ imageBase64: "dGVzdA==", imageMimeType: "image/jpeg" }],
@@ -213,11 +222,11 @@ with Kale, Pearl Pasta & Parmesan
     }
   });
 
-  it("matches Build Spec exact cut points (1.75 / 2.75) and 4-meal reference figures", () => {
-    expect(verdictOf(1.75)).toBe("good");
-    expect(verdictOf(1.751)).toBe("ok");
-    expect(verdictOf(2.75)).toBe("ok");
-    expect(verdictOf(2.751)).toBe("bad");
+  it("matches updated cut points (<2.0 good, 2.0-3.5 ok, >=3.5 bad) and 4-meal reference figures", () => {
+    expect(verdictOf(1.99)).toBe("good");
+    expect(verdictOf(2.0)).toBe("ok");
+    expect(verdictOf(3.49)).toBe("ok");
+    expect(verdictOf(3.5)).toBe("bad");
 
     const metrics = REFERENCE_FOUR_MEALS.map((meal) =>
       computeMealMetrics({

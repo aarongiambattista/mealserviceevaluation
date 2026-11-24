@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1
 FROM node:24-slim AS deps
 WORKDIR /app
-COPY package.json package-lock.json* ./
-RUN npm ci --no-audit --no-fund
+COPY package.json package-lock.json* .npmrc* ./
+RUN npm ci --legacy-peer-deps --no-audit --no-fund
 
 FROM node:24-slim AS builder
 WORKDIR /app
