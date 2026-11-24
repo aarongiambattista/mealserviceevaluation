@@ -68,8 +68,8 @@ function computeClientBasisRating(ratio: number): {
   rating: ValueRating;
   label: "Good Value" | "OK Value" | "Bad Value";
 } {
-  if (ratio <= 1.75) return { rating: "good", label: "Good Value" };
-  if (ratio <= 2.75) return { rating: "ok", label: "OK Value" };
+  if (ratio < 2.0) return { rating: "good", label: "Good Value" };
+  if (ratio < 3.5) return { rating: "ok", label: "OK Value" };
   return { rating: "bad", label: "Bad Value" };
 }
 
@@ -122,7 +122,7 @@ export function VerdictDashboard({
 
   const gaugePercent = Math.min(
     98,
-    Math.max(3, ((activeRatio - 0.8) / (3.8 - 0.8)) * 100)
+    Math.max(3, ((activeRatio - 0.8) / (4.5 - 0.8)) * 100)
   );
 
   const hasMultipleTabs = Boolean(allEvaluations && allEvaluations.length > 1);
@@ -337,14 +337,14 @@ export function VerdictDashboard({
           <div className="mt-5">
             <div className="mb-1.5 flex items-center justify-between text-[11px] font-medium text-zinc-600 sm:text-xs">
               <span>0.8x (Beats Store)</span>
-              <span>1.75x Threshold</span>
-              <span>2.75x Threshold</span>
-              <span>3.8x+ (Heavy Markup)</span>
+              <span>2.0x Threshold</span>
+              <span>3.5x Threshold</span>
+              <span>4.5x+ (Heavy Markup)</span>
             </div>
             <div className="relative h-3.5 w-full overflow-hidden rounded-full bg-zinc-200">
-              <div className="absolute inset-y-0 left-0 w-[32%] bg-emerald-500" />
-              <div className="absolute inset-y-0 left-[32%] w-[33%] bg-amber-400" />
-              <div className="absolute inset-y-0 left-[65%] right-0 bg-rose-500" />
+              <div className="absolute inset-y-0 left-0 w-[32.4%] bg-emerald-500" />
+              <div className="absolute inset-y-0 left-[32.4%] w-[40.6%] bg-amber-400" />
+              <div className="absolute inset-y-0 left-[73%] right-0 bg-rose-500" />
               <div
                 className="absolute top-1/2 h-5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-sm border-2 border-white bg-zinc-950 shadow-md transition-all duration-300"
                 style={{ left: `${gaugePercent}%` }}

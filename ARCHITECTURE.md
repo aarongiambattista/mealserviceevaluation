@@ -64,6 +64,6 @@ For a meal plan costing $W$ per week with $M$ meals/week and $S$ servings/meal:
    - **Pro-Rated Portion Cost ($C_{\text{portion}}$)**: Exact fraction of each retail package consumed by the recipe (plus minimal pantry staple allowance). Best measure of true food value.
    - **Full-Package Cart Cost ($C_{\text{cart}}$)**: Out-of-pocket register total if buying every full package from scratch with zero pantry stock.
 3. **Markup Ratio ($R = \frac{C_{\text{service}}}{C_{\text{grocery}}}$)**:
-   - **Good Value ($R \le 1.75\times$)**: Meal kit charges $\le 75\%$ over raw portioned grocery cost (often matching or beating full-package cart checkout). Delivery, zero food waste, and prep convenience make this a strong deal.
-   - **OK Value ($1.75\times < R \le 2.75\times$)**: Standard meal-kit convenience markup over raw portioned groceries, roughly on par with buying full retail packages at the supermarket.
-   - **Bad Value ($R > 2.75\times$)**: Paying more than $2.75\times$ raw ingredient value — typically inexpensive pasta, rice, bean, or veggie meals priced at premium entrée rates.
+   - **Good Value ($R < 2.0\times$)**: Meal kit charges under $2\times$ raw portioned grocery cost (often matching or beating full-package cart checkout). Delivery, zero food waste, and prep convenience make this a strong deal.
+   - **OK Value ($2.0\times \le R < 3.5\times$)**: Standard meal-kit convenience markup over raw portioned groceries.
+   - **Bad Value ($R \ge 3.5\times$)**: Paying $3.5\times$ or more above raw ingredient value — typically inexpensive pasta, rice, bean, or veggie meals priced at premium entrée rates.
